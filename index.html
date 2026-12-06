@@ -22,7 +22,6 @@
             color: #e9e2f5;
         }
 
-        /* Efeito de brilho místico */
         .glow {
             text-shadow: 0 0 8px rgba(170, 90, 255, 0.7);
         }
@@ -176,46 +175,6 @@
             color: #e0ffe6;
         }
 
-        .section-title {
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin: 2rem 0 1rem;
-            color: #c2a6ff;
-            border-left: 6px solid #8a4dff;
-            padding-left: 1rem;
-            width: 100%;
-            max-width: 850px;
-            text-shadow: 0 0 10px #4a1f8a;
-        }
-
-        .section-title:first-of-type {
-            margin-top: 0;
-        }
-
-        .highlight {
-            color: #d9b3ff;
-            font-weight: 600;
-        }
-
-        .note {
-            font-size: 0.9rem;
-            color: #aa9ac0;
-            margin-top: 0.4rem;
-            font-style: italic;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .note i {
-            font-style: normal;
-            background: #3a2456;
-            padding: 0.1rem 0.5rem;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            color: #cbb0f0;
-        }
-
         .script-box {
             background: #0e0818;
             border-radius: 18px;
@@ -265,7 +224,6 @@
             max-width: 850px;
         }
 
-        /* Responsivo */
         @media (max-width: 600px) {
             h1 { font-size: 2rem; }
             .card { padding: 1.2rem; }
@@ -277,7 +235,7 @@
 </head>
 <body>
     <h1>MYSTIC SCRIPTS</h1>
-    <div class="subtitle">✦ Executores, complementos e scripts ✦</div>
+    <div class="subtitle">✦ Executores, complementos, clouds e scripts ✦</div>
 
     <div class="grid">
         <!-- EXECUTORES PC -->
@@ -347,55 +305,68 @@
             </div>
         </div>
 
+        <!-- EXECUTORES MOBILE -->
+        <div class="card">
+            <div class="card-header">
+                <span class="badge">EXECUTORES MOBILE</span>
+            </div>
+
+            <!-- Delta Executor -->
+            <div style="margin-bottom: 0.5rem;">
+                <div style="display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.8rem;">
+                    <span style="font-size: 1.5rem; font-weight: 800; color: #d9b3ff;">Delta Executor</span>
+                    <span class="badge free">Key: Sem Key</span>
+                </div>
+                <div class="item" style="border-bottom: none;">
+                    <span class="item-label">Download</span>
+                    <span class="link-text" id="link-delta">https://gofile.io/d/rQxWmitD</span>
+                    <button class="copy-btn" data-copy="https://gofile.io/d/rQxWmitD">📋 Copiar</button>
+                </div>
+            </div>
+        </div>
+
         <!-- COMPLEMENTOS EXECUTORES PC -->
         <div class="card">
             <div class="card-header">
                 <span class="badge">COMPLEMENTOS EXECUTORES PC</span>
             </div>
 
-            <!-- FishTrap -->
             <div class="item">
                 <span class="item-label">FishTrap</span>
                 <span class="link-text" id="link-fishtrap">https://www.fishstrap.app/</span>
                 <button class="copy-btn" data-copy="https://www.fishstrap.app/">📋 Copiar</button>
             </div>
 
-            <!-- BloxTrap -->
             <div class="item">
                 <span class="item-label">BloxTrap</span>
                 <span class="link-text" id="link-bloxtrap">https://github.com/bloxstraplabs/bloxstrap</span>
                 <button class="copy-btn" data-copy="https://github.com/bloxstraplabs/bloxstrap">📋 Copiar</button>
             </div>
 
-            <!-- Fast Flag -->
             <div class="item">
                 <span class="item-label">Fast Flag</span>
                 <span class="link-text" id="link-fastflag">https://discord.com/channels/1204949268524437574/1354698757349969930</span>
                 <button class="copy-btn" data-copy="https://discord.com/channels/1204949268524437574/1354698757349969930">📋 Copiar</button>
             </div>
 
-            <!-- Tutorial BloxTrap -->
             <div class="item">
                 <span class="item-label">Tutorial BloxTrap</span>
                 <span class="link-text" id="link-bloxtrap-tut">https://www.youtube.com/watch?v=y_nYungU1I8&t=556s</span>
                 <button class="copy-btn" data-copy="https://www.youtube.com/watch?v=y_nYungU1I8&t=556s">📋 Copiar</button>
             </div>
 
-            <!-- Multi-Bloxy -->
             <div class="item">
                 <span class="item-label">Multi-Bloxy</span>
                 <span class="link-text" id="link-multibloxy">https://github.com/Zgoly/MultiBloxy/releases/tag/v1.1.0.0</span>
                 <button class="copy-btn" data-copy="https://github.com/Zgoly/MultiBloxy/releases/tag/v1.1.0.0">📋 Copiar</button>
             </div>
 
-            <!-- Roblox Account Manager -->
             <div class="item">
                 <span class="item-label">Roblox Account Manager</span>
                 <span class="link-text" id="link-ram">https://github.com/ic3w0lf22/Roblox-Account-Manager/releases</span>
                 <button class="copy-btn" data-copy="https://github.com/ic3w0lf22/Roblox-Account-Manager/releases">📋 Copiar</button>
             </div>
 
-            <!-- Tutorial Multiblox/RobloxAccount -->
             <div class="item">
                 <span class="item-label">Tutorial Multiblox</span>
                 <span class="link-text" id="link-multiblox-tut">https://youtu.be/rBLjNmIq4rQ?si=15MFjSU6Wg5GyLK_</span>
@@ -403,14 +374,41 @@
             </div>
         </div>
 
-        <!-- SCRIPTS (Mystic Hub, Banana Hub, Banana Kaitun Leviathan) -->
+        <!-- CLOUDS-BF -->
+        <div class="card">
+            <div class="card-header">
+                <span class="badge">CLOUDS-BF</span>
+            </div>
+
+            <!-- Vmos Cloud -->
+            <div class="item">
+                <span class="item-label">Vmos Cloud</span>
+                <span class="link-text" id="link-vmos">https://cloud.turbolite.xyz/vmos</span>
+                <button class="copy-btn" data-copy="https://cloud.turbolite.xyz/vmos">📋 Copiar</button>
+            </div>
+
+            <!-- Redfinger Mod -->
+            <div class="item">
+                <span class="item-label">Redfinger Mod</span>
+                <span class="link-text" id="link-redfinger">https://turbolite.xyz/file/redfinger-mod-v1.apk</span>
+                <button class="copy-btn" data-copy="https://turbolite.xyz/file/redfinger-mod-v1.apk">📋 Copiar</button>
+            </div>
+
+            <!-- VsPhone Mod -->
+            <div class="item">
+                <span class="item-label">VsPhone Mod</span>
+                <span class="link-text" id="link-vsphone">https://turbolite.xyz/file/vsphone-mod-v5.apk</span>
+                <button class="copy-btn" data-copy="https://turbolite.xyz/file/vsphone-mod-v5.apk">📋 Copiar</button>
+            </div>
+        </div>
+
+        <!-- SCRIPTS -->
         <div class="card">
             <div class="card-header">
                 <span class="badge">SCRIPTS</span>
                 <span class="badge tutorial">Loadstring</span>
             </div>
 
-            <!-- Mystic Hub -->
             <div class="script-box">
                 <div class="script-line">
                     <span class="script-name">Mystic Hub</span>
@@ -419,7 +417,6 @@
                 </div>
             </div>
 
-            <!-- Banana Hub -->
             <div class="script-box">
                 <div class="script-line">
                     <span class="script-name">Banana Hub</span>
@@ -428,7 +425,6 @@
                 </div>
             </div>
 
-            <!-- Banana Kaitun Leviathan -->
             <div class="script-box">
                 <div class="script-line">
                     <span class="script-name">Banana Kaitun Leviathan</span>
@@ -440,12 +436,11 @@
     </div>
 
     <div class="footer">
-        MYSTIC SCRIPTS — apenas os links e nomes essenciais. Copie com um clique.
+        MYSTIC SCRIPTS — Links e nomes essenciais. Copie com um clique.
     </div>
 
     <script>
         (function() {
-            // Função para copiar ao clicar
             const copyButtons = document.querySelectorAll('.copy-btn');
 
             function showCopied(btn) {
@@ -468,7 +463,6 @@
                         await navigator.clipboard.writeText(textToCopy);
                         showCopied(btn);
                     } catch (err) {
-                        // Fallback para navegadores antigos
                         const textarea = document.createElement('textarea');
                         textarea.value = textToCopy;
                         document.body.appendChild(textarea);
@@ -479,9 +473,6 @@
                     }
                 });
             });
-
-            // Opcional: log para confirmar que os scripts foram carregados
-            console.log('MYSTIC SCRIPTS carregado. Pronto para copiar.');
         })();
     </script>
 </body>
