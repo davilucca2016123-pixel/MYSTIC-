@@ -191,12 +191,6 @@
             border-color: #9370db;
         }
 
-        .badge.soon {
-            background: #6b2a1e;
-            border-color: #b95d3d;
-            color: #ffdcb8;
-        }
-
         .item {
             display: flex;
             align-items: center;
@@ -359,7 +353,7 @@
     <h1>Mystic Community</h1>
     <div class="subtitle">✦ Executores, emuladores, clouds e scripts ✦</div>
 
-    <!-- DESTAQUE MELHORES UPS (BEM GRANDE E NO COMEÇO) -->
+    <!-- 1. MELHORES UPS -->
     <div class="destaque-ups">
         <h2>Melhores Ups <span>🔥</span></h2>
         <div class="link-container">
@@ -369,60 +363,47 @@
     </div>
 
     <div class="grid">
-        <!-- MELHORES EMULADORES -->
+        <!-- 2. SCRIPTS -->
         <div class="card">
             <div class="card-header">
-                <span class="badge">MELHORES EMULADORES</span>
+                <span class="badge">SCRIPTS</span>
+                <span class="badge tutorial">Loadstring</span>
             </div>
 
-            <!-- MEMUPlayer -->
-            <div style="margin-bottom: 1.5rem;">
-                <div style="display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.8rem;">
-                    <span style="font-size: 1.5rem; font-weight: 800; color: #d9b3ff;">MEMUPlayer</span>
-                </div>
-                <div class="item" style="border-bottom: none;">
-                    <span class="item-label">Download</span>
-                    <span class="link-text" id="link-memu">https://www.memuplay.com/</span>
-                    <button class="copy-btn" data-copy="https://www.memuplay.com/">📋 Copiar</button>
+            <div class="script-box">
+                <div class="script-line">
+                    <span class="script-name">Mystic Hub</span>
+                    <code class="script-code" id="script-mystic">loadstring(game:HttpGet("https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/Mystic-Loader.lua"))()</code>
+                    <button class="copy-btn" data-copy='loadstring(game:HttpGet("https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/Mystic-Loader.lua"))()'>📋 Copiar</button>
                 </div>
             </div>
 
-            <!-- LDPlayer -->
-            <div style="margin-bottom: 1.5rem;">
-                <div style="display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.8rem;">
-                    <span style="font-size: 1.5rem; font-weight: 800; color: #d9b3ff;">LDPlayer</span>
-                </div>
-                <div class="item">
-                    <span class="item-label">Download</span>
-                    <span class="link-text" id="link-ldplayer">https://pt.ldplayer.net/versions</span>
-                    <button class="copy-btn" data-copy="https://pt.ldplayer.net/versions">📋 Copiar</button>
-                </div>
-                <div class="item" style="border-bottom: none;">
-                    <span class="item-label">Tutorial</span>
-                    <span class="link-text" id="link-ldplayer-tut">https://www.youtube.com/watch?v=mZIbvxcm7lg&t=1s</span>
-                    <button class="copy-btn" data-copy="https://www.youtube.com/watch?v=mZIbvxcm7lg&t=1s">📋 Copiar</button>
+            <div class="script-box">
+                <div class="script-line">
+                    <span class="script-name">Banana Hub</span>
+                    <code class="script-code" id="script-banana">loadstring(game:HttpGet("https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/Banana-Loader.lua"))()</code>
+                    <button class="copy-btn" data-copy='loadstring(game:HttpGet("https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/Banana-Loader.lua"))()'>📋 Copiar</button>
                 </div>
             </div>
 
-            <!-- MUMUPlayer -->
-            <div>
-                <div style="display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.8rem;">
-                    <span style="font-size: 1.5rem; font-weight: 800; color: #d9b3ff;">MUMUPlayer</span>
+            <div class="script-box">
+                <div class="script-line">
+                    <span class="script-name">Banana Kaitun Leviathan</span>
+                    <code class="script-code" id="script-kaitun">loadstring(game:HttpGet("https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/-Kaitun-Leviathan-Loader.lua"))()</code>
+                    <button class="copy-btn" data-copy='loadstring(game:HttpGet("https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/-Kaitun-Leviathan-Loader.lua"))()'>📋 Copiar</button>
                 </div>
-                <div class="item">
-                    <span class="item-label">Download</span>
-                    <span class="link-text" id="link-mumuplayer">https://fgd8.short.gy/DownloadMuMuPlayer</span>
-                    <button class="copy-btn" data-copy="https://fgd8.short.gy/DownloadMuMuPlayer">📋 Copiar</button>
-                </div>
-                <div class="item" style="border-bottom: none;">
-                    <span class="item-label">Tutorial</span>
-                    <span class="link-text" id="link-mumuplayer-tut">https://youtu.be/T00PEg7MdL4?si=lYOvvQW9DnvUtDQD</span>
-                    <button class="copy-btn" data-copy="https://youtu.be/T00PEg7MdL4?si=lYOvvQW9DnvUtDQD">📋 Copiar</button>
+            </div>
+
+            <!-- VXEZE HUB CRACK (EM BREVE) -->
+            <div class="script-box soon-box">
+                <div class="script-line" style="width: 100%;">
+                    <span class="script-name" style="color: #a06eff;">Vxeze Hub Crack</span>
+                    <span class="soon-text">⏳ Em breve...</span>
                 </div>
             </div>
         </div>
 
-        <!-- EXECUTORES PC -->
+        <!-- 3. EXECUTORES PC -->
         <div class="card">
             <div class="card-header">
                 <span class="badge">EXECUTORES PC</span>
@@ -489,14 +470,14 @@
             </div>
         </div>
 
-        <!-- EXECUTORES MOBILE -->
+        <!-- 4. EXECUTORES MOBILE (NOVA SEÇÃO) -->
         <div class="card">
             <div class="card-header">
                 <span class="badge">EXECUTORES MOBILE</span>
             </div>
 
             <!-- Delta Executor -->
-            <div style="margin-bottom: 0.5rem;">
+            <div>
                 <div style="display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.8rem;">
                     <span style="font-size: 1.5rem; font-weight: 800; color: #d9b3ff;">Delta Executor</span>
                     <span class="badge free">Key: Sem Key</span>
@@ -509,10 +490,63 @@
             </div>
         </div>
 
-        <!-- COMPLEMENTOS EXECUTORES PC -->
+        <!-- 5. MELHORES EMULADORES -->
         <div class="card">
             <div class="card-header">
-                <span class="badge">COMPLEMENTOS EXECUTORES PC</span>
+                <span class="badge">MELHORES EMULADORES</span>
+            </div>
+
+            <!-- MEMUPlayer -->
+            <div style="margin-bottom: 1.5rem;">
+                <div style="display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.8rem;">
+                    <span style="font-size: 1.5rem; font-weight: 800; color: #d9b3ff;">MEMUPlayer</span>
+                </div>
+                <div class="item" style="border-bottom: none;">
+                    <span class="item-label">Download</span>
+                    <span class="link-text" id="link-memu">https://www.memuplay.com/</span>
+                    <button class="copy-btn" data-copy="https://www.memuplay.com/">📋 Copiar</button>
+                </div>
+            </div>
+
+            <!-- LDPlayer -->
+            <div style="margin-bottom: 1.5rem;">
+                <div style="display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.8rem;">
+                    <span style="font-size: 1.5rem; font-weight: 800; color: #d9b3ff;">LDPlayer</span>
+                </div>
+                <div class="item">
+                    <span class="item-label">Download</span>
+                    <span class="link-text" id="link-ldplayer">https://pt.ldplayer.net/versions</span>
+                    <button class="copy-btn" data-copy="https://pt.ldplayer.net/versions">📋 Copiar</button>
+                </div>
+                <div class="item" style="border-bottom: none;">
+                    <span class="item-label">Tutorial</span>
+                    <span class="link-text" id="link-ldplayer-tut">https://www.youtube.com/watch?v=mZIbvxcm7lg&t=1s</span>
+                    <button class="copy-btn" data-copy="https://www.youtube.com/watch?v=mZIbvxcm7lg&t=1s">📋 Copiar</button>
+                </div>
+            </div>
+
+            <!-- MUMUPlayer -->
+            <div>
+                <div style="display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.8rem;">
+                    <span style="font-size: 1.5rem; font-weight: 800; color: #d9b3ff;">MUMUPlayer</span>
+                </div>
+                <div class="item">
+                    <span class="item-label">Download</span>
+                    <span class="link-text" id="link-mumuplayer">https://fgd8.short.gy/DownloadMuMuPlayer</span>
+                    <button class="copy-btn" data-copy="https://fgd8.short.gy/DownloadMuMuPlayer">📋 Copiar</button>
+                </div>
+                <div class="item" style="border-bottom: none;">
+                    <span class="item-label">Tutorial</span>
+                    <span class="link-text" id="link-mumuplayer-tut">https://youtu.be/T00PEg7MdL4?si=lYOvvQW9DnvUtDQD</span>
+                    <button class="copy-btn" data-copy="https://youtu.be/T00PEg7MdL4?si=lYOvvQW9DnvUtDQD">📋 Copiar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. COMPLEMENTOS PC -->
+        <div class="card">
+            <div class="card-header">
+                <span class="badge">COMPLEMENTOS PC</span>
             </div>
 
             <div class="item">
@@ -558,10 +592,10 @@
             </div>
         </div>
 
-        <!-- CLOUDS-BF -->
+        <!-- 7. CLOUD -->
         <div class="card">
             <div class="card-header">
-                <span class="badge">CLOUDS-BF</span>
+                <span class="badge">CLOUD</span>
             </div>
 
             <div class="item">
@@ -580,46 +614,6 @@
                 <span class="item-label">VsPhone Mod</span>
                 <span class="link-text" id="link-vsphone">https://turbolite.xyz/file/vsphone-mod-v5.apk</span>
                 <button class="copy-btn" data-copy="https://turbolite.xyz/file/vsphone-mod-v5.apk">📋 Copiar</button>
-            </div>
-        </div>
-
-        <!-- SCRIPTS -->
-        <div class="card">
-            <div class="card-header">
-                <span class="badge">SCRIPTS</span>
-                <span class="badge tutorial">Loadstring</span>
-            </div>
-
-            <div class="script-box">
-                <div class="script-line">
-                    <span class="script-name">Mystic Hub</span>
-                    <code class="script-code" id="script-mystic">loadstring(game:HttpGet("https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/Mystic-Loader.lua"))()</code>
-                    <button class="copy-btn" data-copy='loadstring(game:HttpGet("https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/Mystic-Loader.lua"))()'>📋 Copiar</button>
-                </div>
-            </div>
-
-            <div class="script-box">
-                <div class="script-line">
-                    <span class="script-name">Banana Hub</span>
-                    <code class="script-code" id="script-banana">loadstring(game:HttpGet("https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/Banana-Loader.lua"))()</code>
-                    <button class="copy-btn" data-copy='loadstring(game:HttpGet("https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/Banana-Loader.lua"))()'>📋 Copiar</button>
-                </div>
-            </div>
-
-            <div class="script-box">
-                <div class="script-line">
-                    <span class="script-name">Banana Kaitun Leviathan</span>
-                    <code class="script-code" id="script-kaitun">loadstring(game:HttpGet("https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/-Kaitun-Leviathan-Loader.lua"))()</code>
-                    <button class="copy-btn" data-copy='loadstring(game:HttpGet("https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/-Kaitun-Leviathan-Loader.lua"))()'>📋 Copiar</button>
-                </div>
-            </div>
-
-            <!-- NOVO SCRIPT: VXEZE HUB CRACK (EM BREVE) -->
-            <div class="script-box soon-box">
-                <div class="script-line" style="width: 100%;">
-                    <span class="script-name" style="color: #a06eff;">Vxeze Hub Crack</span>
-                    <span class="soon-text">⏳ Em breve...</span>
-                </div>
             </div>
         </div>
     </div>
