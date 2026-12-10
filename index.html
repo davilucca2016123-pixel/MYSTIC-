@@ -91,6 +91,15 @@
             box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8);
             flex-wrap: wrap;
             justify-content: center;
+            transition: all 0.2s;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .destaque-ups .link-container:hover {
+            border-color: #b28aff;
+            box-shadow: 0 0 20px #7d3ce8;
+            transform: scale(1.02);
         }
 
         .destaque-ups .link-container code {
@@ -101,33 +110,6 @@
             word-break: break-all;
             flex: 1;
             text-align: center;
-        }
-
-        .destaque-ups .copy-btn {
-            background: #7d3ce8;
-            border: 2px solid #b28aff;
-            color: #ffffff;
-            padding: 0.8rem 2rem;
-            border-radius: 50px;
-            font-size: 1.1rem;
-            font-weight: 800;
-            cursor: pointer;
-            transition: all 0.2s;
-            text-transform: uppercase;
-            box-shadow: 0 4px 15px rgba(125, 60, 232, 0.5);
-        }
-
-        .destaque-ups .copy-btn:hover {
-            background: #9a5eff;
-            box-shadow: 0 0 20px #a06eff;
-            transform: scale(1.05);
-        }
-
-        .destaque-ups .copy-btn.copied {
-            background: #2b6b3c;
-            border-color: #5fdb7a;
-            color: #e0ffe6;
-            box-shadow: 0 0 20px #2b6b3c;
         }
 
         /* --- RESTO DO SITE --- */
@@ -210,9 +192,10 @@
             min-width: 100px;
         }
 
-        .link-text {
+        /* ESTILO DE LINK CLICÁVEL (PARA TUDO QUE NÃO É SCRIPT) */
+        .link-text-btn {
             background: #1e1230;
-            padding: 0.4rem 1rem;
+            padding: 0.6rem 1.2rem;
             border-radius: 40px;
             font-family: 'JetBrains Mono', 'Fira Code', monospace;
             font-size: 0.9rem;
@@ -220,40 +203,28 @@
             color: #dccaff;
             border: 1px solid #48326b;
             flex: 1 1 200px;
-        }
-
-        .copy-btn {
-            background: #2e1b4a;
-            border: 1px solid #7a5bb5;
-            color: #e4d3ff;
-            padding: 0.4rem 1.2rem;
-            border-radius: 40px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-flex;
+            text-decoration: none;
+            display: flex;
             align-items: center;
-            gap: 6px;
-            transition: all 0.15s;
-            white-space: nowrap;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+            justify-content: space-between;
+            transition: all 0.2s;
+            cursor: pointer;
         }
 
-        .copy-btn:hover {
-            background: #4a2b75;
+        .link-text-btn:hover {
+            background: #2e1b4a;
             border-color: #b28aff;
             color: #ffffff;
             box-shadow: 0 0 12px #7d3ce8;
+            transform: translateX(3px);
         }
 
-        .copy-btn:active {
-            transform: scale(0.96);
-        }
-
-        .copy-btn.copied {
-            background: #2b6b3c;
-            border-color: #5fdb7a;
-            color: #e0ffe6;
+        .link-text-btn::after {
+            content: '↗';
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #a06eff;
+            margin-left: 10px;
         }
 
         .script-box {
@@ -292,6 +263,41 @@
             word-break: break-all;
             border: 1px solid #2f1f4a;
             flex: 1;
+        }
+
+        /* BOTÃO COPIAR (APENAS PARA SCRIPTS) */
+        .copy-btn {
+            background: #2e1b4a;
+            border: 1px solid #7a5bb5;
+            color: #e4d3ff;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s;
+            white-space: nowrap;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .copy-btn:hover {
+            background: #4a2b75;
+            border-color: #b28aff;
+            color: #ffffff;
+            box-shadow: 0 0 12px #7d3ce8;
+        }
+
+        .copy-btn:active {
+            transform: scale(0.96);
+        }
+
+        .copy-btn.copied {
+            background: #2b6b3c;
+            border-color: #5fdb7a;
+            color: #e0ffe6;
         }
 
         /* ESTILO ESPECIAL PARA O "EM BREVE" */
@@ -339,12 +345,11 @@
             .destaque-ups h2 { font-size: 1.8rem; }
             .destaque-ups h2 span { font-size: 2.2rem; }
             .destaque-ups .link-container code { font-size: 0.9rem; }
-            .destaque-ups .copy-btn { font-size: 0.9rem; padding: 0.6rem 1.5rem; }
             .card { padding: 1.2rem; }
             .item-label { min-width: 70px; }
             .script-line { flex-direction: column; align-items: flex-start; }
-            .copy-btn { align-self: flex-start; }
             .script-box.soon-box { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+            .link-text-btn { width: 100%; }
         }
     </style>
 </head>
@@ -356,14 +361,13 @@
     <!-- 1. MELHORES UPS -->
     <div class="destaque-ups">
         <h2>Melhores Ups <span>🔥</span></h2>
-        <div class="link-container">
-            <code id="link-destaque-ups">https://discord.gg/AgXJyyVZAn</code>
-            <button class="copy-btn" data-copy="https://discord.gg/AgXJyyVZAn">📋 Copiar</button>
-        </div>
+        <a href="https://discord.gg/AgXJyyVZAn" target="_blank" class="link-container">
+            <code>https://discord.gg/AgXJyyVZAn</code>
+        </a>
     </div>
 
     <div class="grid">
-        <!-- 2. SCRIPTS -->
+        <!-- 2. SCRIPTS (COM BOTÃO COPIAR) -->
         <div class="card">
             <div class="card-header">
                 <span class="badge">SCRIPTS</span>
@@ -403,7 +407,7 @@
             </div>
         </div>
 
-        <!-- 3. EXECUTORES PC -->
+        <!-- 3. EXECUTORES PC (SEM BOTÃO COPIAR, SÓ LINK) -->
         <div class="card">
             <div class="card-header">
                 <span class="badge">EXECUTORES PC</span>
@@ -418,18 +422,15 @@
                 </div>
                 <div class="item">
                     <span class="item-label">Download</span>
-                    <span class="link-text" id="link-velocity">https://fgd8.short.gy/VELOCITY</span>
-                    <button class="copy-btn" data-copy="https://fgd8.short.gy/VELOCITY">📋 Copiar</button>
+                    <a href="https://fgd8.short.gy/VELOCITY" target="_blank" class="link-text-btn">https://fgd8.short.gy/VELOCITY</a>
                 </div>
                 <div class="item">
                     <span class="item-label">Tutorial</span>
-                    <span class="link-text" id="link-velocity-tut">https://youtu.be/nHIoVNCXTfc?si=5OpvenImub3m2Ojk</span>
-                    <button class="copy-btn" data-copy="https://youtu.be/nHIoVNCXTfc?si=5OpvenImub3m2Ojk">📋 Copiar</button>
+                    <a href="https://youtu.be/nHIoVNCXTfc?si=5OpvenImub3m2Ojk" target="_blank" class="link-text-btn">https://youtu.be/nHIoVNCXTfc...</a>
                 </div>
                 <div class="item">
                     <span class="item-label">Servidor</span>
-                    <span class="link-text" id="link-velocity-discord">https://discord.gg/velocityide</span>
-                    <button class="copy-btn" data-copy="https://discord.gg/velocityide">📋 Copiar</button>
+                    <a href="https://discord.gg/velocityide" target="_blank" class="link-text-btn">https://discord.gg/velocityide</a>
                 </div>
             </div>
 
@@ -442,18 +443,15 @@
                 </div>
                 <div class="item">
                     <span class="item-label">Download</span>
-                    <span class="link-text" id="link-real">https://projectreal.gg/download/</span>
-                    <button class="copy-btn" data-copy="https://projectreal.gg/download/">📋 Copiar</button>
+                    <a href="https://projectreal.gg/download/" target="_blank" class="link-text-btn">https://projectreal.gg/download/</a>
                 </div>
                 <div class="item">
                     <span class="item-label">Tutorial</span>
-                    <span class="link-text" id="link-real-tut">https://youtu.be/Ip0TMtx0Yoc?si=SGYYVrRB41R__zsz</span>
-                    <button class="copy-btn" data-copy="https://youtu.be/Ip0TMtx0Yoc?si=SGYYVrRB41R__zsz">📋 Copiar</button>
+                    <a href="https://youtu.be/Ip0TMtx0Yoc?si=SGYYVrRB41R__zsz" target="_blank" class="link-text-btn">https://youtu.be/Ip0TMtx0Yoc...</a>
                 </div>
                 <div class="item">
                     <span class="item-label">Servidor</span>
-                    <span class="link-text" id="link-real-discord">https://discord.gg/projectreal</span>
-                    <button class="copy-btn" data-copy="https://discord.gg/projectreal">📋 Copiar</button>
+                    <a href="https://discord.gg/projectreal" target="_blank" class="link-text-btn">https://discord.gg/projectreal</a>
                 </div>
             </div>
 
@@ -464,13 +462,12 @@
                 </div>
                 <div class="item" style="border-bottom: none;">
                     <span class="item-label">Aprenda</span>
-                    <span class="link-text" id="link-desatualizado">https://youtu.be/umBNLWaY47Y?si=uYxIEHdmiw6qk248</span>
-                    <button class="copy-btn" data-copy="https://youtu.be/umBNLWaY47Y?si=uYxIEHdmiw6qk248">📋 Copiar</button>
+                    <a href="https://youtu.be/umBNLWaY47Y?si=uYxIEHdmiw6qk248" target="_blank" class="link-text-btn">https://youtu.be/umBNLWaY47Y...</a>
                 </div>
             </div>
         </div>
 
-        <!-- 4. EXECUTORES MOBILE (NOVA SEÇÃO) -->
+        <!-- 4. EXECUTORES MOBILE (SEM BOTÃO COPIAR, SÓ LINK) -->
         <div class="card">
             <div class="card-header">
                 <span class="badge">EXECUTORES MOBILE</span>
@@ -484,13 +481,12 @@
                 </div>
                 <div class="item" style="border-bottom: none;">
                     <span class="item-label">Download</span>
-                    <span class="link-text" id="link-delta">https://gofile.io/d/rQxWmitD</span>
-                    <button class="copy-btn" data-copy="https://gofile.io/d/rQxWmitD">📋 Copiar</button>
+                    <a href="https://gofile.io/d/rQxWmitD" target="_blank" class="link-text-btn">https://gofile.io/d/rQxWmitD</a>
                 </div>
             </div>
         </div>
 
-        <!-- 5. MELHORES EMULADORES -->
+        <!-- 5. MELHORES EMULADORES (SEM BOTÃO COPIAR, SÓ LINK) -->
         <div class="card">
             <div class="card-header">
                 <span class="badge">MELHORES EMULADORES</span>
@@ -503,8 +499,7 @@
                 </div>
                 <div class="item" style="border-bottom: none;">
                     <span class="item-label">Download</span>
-                    <span class="link-text" id="link-memu">https://www.memuplay.com/</span>
-                    <button class="copy-btn" data-copy="https://www.memuplay.com/">📋 Copiar</button>
+                    <a href="https://www.memuplay.com/" target="_blank" class="link-text-btn">https://www.memuplay.com/</a>
                 </div>
             </div>
 
@@ -515,13 +510,11 @@
                 </div>
                 <div class="item">
                     <span class="item-label">Download</span>
-                    <span class="link-text" id="link-ldplayer">https://pt.ldplayer.net/versions</span>
-                    <button class="copy-btn" data-copy="https://pt.ldplayer.net/versions">📋 Copiar</button>
+                    <a href="https://pt.ldplayer.net/versions" target="_blank" class="link-text-btn">https://pt.ldplayer.net/versions</a>
                 </div>
                 <div class="item" style="border-bottom: none;">
                     <span class="item-label">Tutorial</span>
-                    <span class="link-text" id="link-ldplayer-tut">https://www.youtube.com/watch?v=mZIbvxcm7lg&t=1s</span>
-                    <button class="copy-btn" data-copy="https://www.youtube.com/watch?v=mZIbvxcm7lg&t=1s">📋 Copiar</button>
+                    <a href="https://www.youtube.com/watch?v=mZIbvxcm7lg&t=1s" target="_blank" class="link-text-btn">https://www.youtube.com/watch?v=...</a>
                 </div>
             </div>
 
@@ -532,18 +525,16 @@
                 </div>
                 <div class="item">
                     <span class="item-label">Download</span>
-                    <span class="link-text" id="link-mumuplayer">https://fgd8.short.gy/DownloadMuMuPlayer</span>
-                    <button class="copy-btn" data-copy="https://fgd8.short.gy/DownloadMuMuPlayer">📋 Copiar</button>
+                    <a href="https://fgd8.short.gy/DownloadMuMuPlayer" target="_blank" class="link-text-btn">https://fgd8.short.gy/DownloadMuMuPlayer</a>
                 </div>
                 <div class="item" style="border-bottom: none;">
                     <span class="item-label">Tutorial</span>
-                    <span class="link-text" id="link-mumuplayer-tut">https://youtu.be/T00PEg7MdL4?si=lYOvvQW9DnvUtDQD</span>
-                    <button class="copy-btn" data-copy="https://youtu.be/T00PEg7MdL4?si=lYOvvQW9DnvUtDQD">📋 Copiar</button>
+                    <a href="https://youtu.be/T00PEg7MdL4?si=lYOvvQW9DnvUtDQD" target="_blank" class="link-text-btn">https://youtu.be/T00PEg7MdL4...</a>
                 </div>
             </div>
         </div>
 
-        <!-- 6. COMPLEMENTOS PC -->
+        <!-- 6. COMPLEMENTOS PC (SEM BOTÃO COPIAR, SÓ LINK) -->
         <div class="card">
             <div class="card-header">
                 <span class="badge">COMPLEMENTOS PC</span>
@@ -551,48 +542,41 @@
 
             <div class="item">
                 <span class="item-label">FishTrap</span>
-                <span class="link-text" id="link-fishtrap">https://www.fishstrap.app/</span>
-                <button class="copy-btn" data-copy="https://www.fishstrap.app/">📋 Copiar</button>
+                <a href="https://www.fishstrap.app/" target="_blank" class="link-text-btn">https://www.fishstrap.app/</a>
             </div>
 
             <div class="item">
                 <span class="item-label">BloxTrap</span>
-                <span class="link-text" id="link-bloxtrap">https://github.com/bloxstraplabs/bloxstrap</span>
-                <button class="copy-btn" data-copy="https://github.com/bloxstraplabs/bloxstrap">📋 Copiar</button>
+                <a href="https://github.com/bloxstraplabs/bloxstrap" target="_blank" class="link-text-btn">https://github.com/bloxstraplabs/bloxstrap</a>
             </div>
 
             <div class="item">
                 <span class="item-label">Fast Flag</span>
-                <span class="link-text" id="link-fastflag">https://discord.com/channels/1204949268524437574/1354698757349969930</span>
-                <button class="copy-btn" data-copy="https://discord.com/channels/1204949268524437574/1354698757349969930">📋 Copiar</button>
+                <a href="https://discord.com/channels/1204949268524437574/1354698757349969930" target="_blank" class="link-text-btn">https://discord.com/channels/...</a>
             </div>
 
             <div class="item">
                 <span class="item-label">Tutorial BloxTrap</span>
-                <span class="link-text" id="link-bloxtrap-tut">https://www.youtube.com/watch?v=y_nYungU1I8&t=556s</span>
-                <button class="copy-btn" data-copy="https://www.youtube.com/watch?v=y_nYungU1I8&t=556s">📋 Copiar</button>
+                <a href="https://www.youtube.com/watch?v=y_nYungU1I8&t=556s" target="_blank" class="link-text-btn">https://www.youtube.com/watch?v=...</a>
             </div>
 
             <div class="item">
                 <span class="item-label">Multi-Bloxy</span>
-                <span class="link-text" id="link-multibloxy">https://github.com/Zgoly/MultiBloxy/releases/tag/v1.1.0.0</span>
-                <button class="copy-btn" data-copy="https://github.com/Zgoly/MultiBloxy/releases/tag/v1.1.0.0">📋 Copiar</button>
+                <a href="https://github.com/Zgoly/MultiBloxy/releases/tag/v1.1.0.0" target="_blank" class="link-text-btn">https://github.com/Zgoly/MultiBloxy/releases/...</a>
             </div>
 
             <div class="item">
                 <span class="item-label">Roblox Account Manager</span>
-                <span class="link-text" id="link-ram">https://github.com/ic3w0lf22/Roblox-Account-Manager/releases</span>
-                <button class="copy-btn" data-copy="https://github.com/ic3w0lf22/Roblox-Account-Manager/releases">📋 Copiar</button>
+                <a href="https://github.com/ic3w0lf22/Roblox-Account-Manager/releases" target="_blank" class="link-text-btn">https://github.com/ic3w0lf22/Roblox-Account-Manager/releases</a>
             </div>
 
             <div class="item">
                 <span class="item-label">Tutorial Multiblox</span>
-                <span class="link-text" id="link-multiblox-tut">https://youtu.be/rBLjNmIq4rQ?si=15MFjSU6Wg5GyLK_</span>
-                <button class="copy-btn" data-copy="https://youtu.be/rBLjNmIq4rQ?si=15MFjSU6Wg5GyLK_">📋 Copiar</button>
+                <a href="https://youtu.be/rBLjNmIq4rQ?si=15MFjSU6Wg5GyLK_" target="_blank" class="link-text-btn">https://youtu.be/rBLjNmIq4rQ...</a>
             </div>
         </div>
 
-        <!-- 7. CLOUD -->
+        <!-- 7. CLOUD (SEM BOTÃO COPIAR, SÓ LINK) -->
         <div class="card">
             <div class="card-header">
                 <span class="badge">CLOUD</span>
@@ -600,26 +584,23 @@
 
             <div class="item">
                 <span class="item-label">Vmos Cloud</span>
-                <span class="link-text" id="link-vmos">https://cloud.turbolite.xyz/vmos</span>
-                <button class="copy-btn" data-copy="https://cloud.turbolite.xyz/vmos">📋 Copiar</button>
+                <a href="https://cloud.turbolite.xyz/vmos" target="_blank" class="link-text-btn">https://cloud.turbolite.xyz/vmos</a>
             </div>
 
             <div class="item">
                 <span class="item-label">Redfinger Mod</span>
-                <span class="link-text" id="link-redfinger">https://turbolite.xyz/file/redfinger-mod-v1.apk</span>
-                <button class="copy-btn" data-copy="https://turbolite.xyz/file/redfinger-mod-v1.apk">📋 Copiar</button>
+                <a href="https://turbolite.xyz/file/redfinger-mod-v1.apk" target="_blank" class="link-text-btn">https://turbolite.xyz/file/redfinger-mod-v1.apk</a>
             </div>
 
             <div class="item">
                 <span class="item-label">VsPhone Mod</span>
-                <span class="link-text" id="link-vsphone">https://turbolite.xyz/file/vsphone-mod-v5.apk</span>
-                <button class="copy-btn" data-copy="https://turbolite.xyz/file/vsphone-mod-v5.apk">📋 Copiar</button>
+                <a href="https://turbolite.xyz/file/vsphone-mod-v5.apk" target="_blank" class="link-text-btn">https://turbolite.xyz/file/vsphone-mod-v5.apk</a>
             </div>
         </div>
     </div>
 
     <div class="footer">
-        Mystic Community — Links e nomes essenciais. Copie com um clique.
+        Mystic Community — Links diretos. Clique para acessar.
     </div>
 
     <script>
@@ -659,4 +640,4 @@
         })();
     </script>
 </body>
-</html>
+    </html>
