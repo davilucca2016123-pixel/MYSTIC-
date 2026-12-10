@@ -290,7 +290,7 @@
         }
 
         .script-accordion.active .script-accordion-content {
-            max-height: 1000px; /* Valor alto para caber os scripts */
+            max-height: 1000px;
             padding-bottom: 1.2rem;
             padding-top: 0.5rem;
             border-top: 1px solid #2f1f4a;
@@ -304,6 +304,21 @@
             gap: 1rem;
             flex-wrap: wrap;
             margin-bottom: 0.8rem;
+            padding-top: 0.5rem;
+            border-top: 1px dashed #2f1f4a;
+        }
+
+        .script-line:first-child {
+            border-top: none;
+            padding-top: 0;
+        }
+
+        .script-sub-name {
+            width: 100%;
+            font-weight: bold;
+            color: #b9a7d9;
+            font-size: 0.95rem;
+            margin-bottom: 0.3rem;
         }
 
         .script-code {
@@ -317,6 +332,53 @@
             border: 1px solid #2f1f4a;
             flex: 1;
             min-width: 200px;
+        }
+
+        /* --- ESTILO DESTACADO DO VXEZE EM BREVE --- */
+        .vxeze-soon {
+            background: linear-gradient(90deg, rgba(60, 20, 100, 0.5), rgba(40, 10, 70, 0.8), rgba(60, 20, 100, 0.5));
+            background-size: 200% 200%;
+            animation: gradientMove 3s ease infinite;
+            border: 2px dashed #a06eff;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            text-align: center;
+            box-shadow: 0 0 15px rgba(160, 110, 255, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .vxeze-soon .vxeze-name {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: #d9b3ff;
+            text-shadow: 0 0 10px #a06eff, 0 0 20px #7d3ce8;
+            letter-spacing: 1px;
+            margin: 0;
+            width: auto;
+        }
+
+        .vxeze-soon .vxeze-status {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.2rem;
+            color: #ffffff;
+            font-weight: bold;
+            letter-spacing: 2px;
+            background: rgba(125, 60, 232, 0.4);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            border: 1px solid #a06eff;
+            box-shadow: 0 0 10px rgba(160, 110, 255, 0.5);
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
 
         .copy-btn {
@@ -349,35 +411,6 @@
             color: #e0ffe6;
         }
 
-        /* ESTILO ESPECIAL PARA O "EM BREVE" */
-        .script-accordion.soon-box {
-            background: linear-gradient(90deg, #1a0b2e, #2e1b4a, #1a0b2e);
-            background-size: 200% 200%;
-            animation: gradientMove 3s ease infinite;
-            border: 1px dashed #a06eff;
-        }
-
-        .script-accordion.soon-box .script-accordion-header {
-            cursor: default;
-        }
-
-        @keyframes gradientMove {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        .soon-text {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 1rem;
-            color: #d9b3ff;
-            font-weight: bold;
-            letter-spacing: 1px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
         .footer {
             margin-top: 3rem;
             font-size: 0.8rem;
@@ -400,6 +433,8 @@
             .script-line { flex-direction: column; align-items: flex-start; }
             .copy-btn { align-self: flex-start; width: 100%; justify-content: center; }
             .link-text-btn { width: 100%; }
+            .vxeze-soon .vxeze-name { font-size: 1.1rem; }
+            .vxeze-soon .vxeze-status { font-size: 1rem; }
         }
     </style>
 </head>
@@ -425,45 +460,38 @@
                 <span class="badge tutorial">Loadstring</span>
             </div>
 
-            <!-- Aba: Mystic Hub -->
+            <!-- Aba: Blox Fruits -->
             <div class="script-accordion">
                 <div class="script-accordion-header" onclick="toggleAccordion(this)">
-                    <span>Mystic Hub</span>
+                    <span>Blox Fruits</span>
                     <span class="arrow">▼</span>
                 </div>
                 <div class="script-accordion-content">
+                    
+                    <div class="script-sub-name">Mystic Hub</div>
                     <div class="script-line">
                         <code class="script-code">loadstring(game:HttpGet("https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/Mystic-Loader.lua"))()</code>
                         <button class="copy-btn" onclick="copiarTexto('loadstring(game:HttpGet(&quot;https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/Mystic-Loader.lua&quot;))()', this)">📋 Copiar</button>
                     </div>
-                </div>
-            </div>
 
-            <!-- Aba: Banana Hub -->
-            <div class="script-accordion">
-                <div class="script-accordion-header" onclick="toggleAccordion(this)">
-                    <span>Banana Hub</span>
-                    <span class="arrow">▼</span>
-                </div>
-                <div class="script-accordion-content">
+                    <div class="script-sub-name">Banana Hub</div>
                     <div class="script-line">
                         <code class="script-code">loadstring(game:HttpGet("https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/Banana-Loader.lua"))()</code>
                         <button class="copy-btn" onclick="copiarTexto('loadstring(game:HttpGet(&quot;https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/Banana-Loader.lua&quot;))()', this)">📋 Copiar</button>
                     </div>
-                </div>
-            </div>
 
-            <!-- Aba: Banana Kaitun -->
-            <div class="script-accordion">
-                <div class="script-accordion-header" onclick="toggleAccordion(this)">
-                    <span>Banana Kaitun Leviathan</span>
-                    <span class="arrow">▼</span>
-                </div>
-                <div class="script-accordion-content">
+                    <div class="script-sub-name">Banana Kaitun Leviathan</div>
                     <div class="script-line">
                         <code class="script-code">loadstring(game:HttpGet("https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/-Kaitun-Leviathan-Loader.lua"))()</code>
                         <button class="copy-btn" onclick="copiarTexto('loadstring(game:HttpGet(&quot;https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/-Kaitun-Leviathan-Loader.lua&quot;))()', this)">📋 Copiar</button>
                     </div>
+
+                    <!-- VXEZE HUB CRACK DESTACADO -->
+                    <div class="vxeze-soon">
+                        <span class="vxeze-name">Vxeze Hub Crack</span>
+                        <span class="vxeze-status">⏳ EM BREVE...</span>
+                    </div>
+
                 </div>
             </div>
 
@@ -549,13 +577,6 @@
                 </div>
             </div>
 
-            <!-- VXEZE HUB CRACK (EM BREVE - SEM CLIQUE) -->
-            <div class="script-accordion soon-box">
-                <div class="script-accordion-header">
-                    <span style="color: #a06eff;">Vxeze Hub Crack</span>
-                    <span class="soon-text">⏳ Em breve...</span>
-                </div>
-            </div>
         </div>
 
         <!-- 3. EXECUTORES PC -->
@@ -776,21 +797,17 @@
 
         // Função para abrir/fechar as mini abas
         function toggleAccordion(element) {
-            // Pega a caixa inteira (o pai do header)
             const accordion = element.parentElement;
             
-            // Se já estiver aberto, só fecha
             if (accordion.classList.contains('active')) {
                 accordion.classList.remove('active');
             } else {
-                // Se não, fecha todos os outros primeiro (opcional, para não abrir vários)
                 document.querySelectorAll('.script-accordion').forEach(acc => {
                     acc.classList.remove('active');
                 });
-                // E abre o que foi clicado
                 accordion.classList.add('active');
             }
         }
     </script>
 </body>
-</html>
+    </html>
