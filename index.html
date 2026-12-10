@@ -91,15 +91,6 @@
             box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8);
             flex-wrap: wrap;
             justify-content: center;
-            transition: all 0.2s;
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        .destaque-ups .link-container:hover {
-            border-color: #b28aff;
-            box-shadow: 0 0 20px #7d3ce8;
-            transform: scale(1.02);
         }
 
         .destaque-ups .link-container code {
@@ -110,6 +101,33 @@
             word-break: break-all;
             flex: 1;
             text-align: center;
+        }
+
+        .destaque-ups .copy-btn {
+            background: #7d3ce8;
+            border: 2px solid #b28aff;
+            color: #ffffff;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(125, 60, 232, 0.5);
+        }
+
+        .destaque-ups .copy-btn:hover {
+            background: #9a5eff;
+            box-shadow: 0 0 20px #a06eff;
+            transform: scale(1.05);
+        }
+
+        .destaque-ups .copy-btn.copied {
+            background: #2b6b3c;
+            border-color: #5fdb7a;
+            color: #e0ffe6;
+            box-shadow: 0 0 20px #2b6b3c;
         }
 
         /* --- RESTO DO SITE --- */
@@ -192,7 +210,7 @@
             min-width: 100px;
         }
 
-        /* ESTILO DE LINK CLICÁVEL (PARA TUDO QUE NÃO É SCRIPT) */
+        /* ESTILO DE LINK CLICÁVEL */
         .link-text-btn {
             background: #1e1230;
             padding: 0.6rem 1.2rem;
@@ -227,50 +245,85 @@
             margin-left: 10px;
         }
 
-        .script-box {
+        /* --- SISTEMA DE ABAS DE SCRIPTS (ACCORDION) --- */
+        .script-accordion {
             background: #0e0818;
             border-radius: 18px;
-            padding: 1rem 1.2rem;
-            margin-top: 1rem;
+            margin-bottom: 1rem;
             border: 1px solid #3f2a63;
-            display: flex;
-            flex-direction: column;
-            gap: 0.7rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
         }
 
+        .script-accordion-header {
+            padding: 1rem 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 700;
+            color: #dbbdff;
+            font-size: 1.1rem;
+            transition: background 0.2s;
+            user-select: none;
+        }
+
+        .script-accordion-header:hover {
+            background: #1a0b2e;
+        }
+
+        .script-accordion-header .arrow {
+            font-size: 1.2rem;
+            color: #a06eff;
+            transition: transform 0.3s;
+        }
+
+        .script-accordion.active .script-accordion-header .arrow {
+            transform: rotate(180deg);
+        }
+
+        .script-accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            padding: 0 1.2rem;
+        }
+
+        .script-accordion.active .script-accordion-content {
+            max-height: 1000px; /* Valor alto para caber os scripts */
+            padding-bottom: 1.2rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid #2f1f4a;
+        }
+
+        /* CAIXA DE CADA SCRIPT INDIVIDUAL */
         .script-line {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 1rem;
             flex-wrap: wrap;
-        }
-
-        .script-name {
-            font-weight: 700;
-            color: #dbbdff;
-            font-size: 1.1rem;
-            min-width: 160px;
+            margin-bottom: 0.8rem;
         }
 
         .script-code {
             background: #030107;
-            padding: 0.6rem 1rem;
-            border-radius: 40px;
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.8rem;
             color: #b299e6;
             word-break: break-all;
             border: 1px solid #2f1f4a;
             flex: 1;
+            min-width: 200px;
         }
 
-        /* BOTÃO COPIAR (APENAS PARA SCRIPTS) */
         .copy-btn {
             background: #2e1b4a;
             border: 1px solid #7a5bb5;
             color: #e4d3ff;
-            padding: 0.4rem 1.2rem;
+            padding: 0.5rem 1.2rem;
             border-radius: 40px;
             font-size: 0.85rem;
             font-weight: 600;
@@ -290,10 +343,6 @@
             box-shadow: 0 0 12px #7d3ce8;
         }
 
-        .copy-btn:active {
-            transform: scale(0.96);
-        }
-
         .copy-btn.copied {
             background: #2b6b3c;
             border-color: #5fdb7a;
@@ -301,15 +350,15 @@
         }
 
         /* ESTILO ESPECIAL PARA O "EM BREVE" */
-        .script-box.soon-box {
+        .script-accordion.soon-box {
             background: linear-gradient(90deg, #1a0b2e, #2e1b4a, #1a0b2e);
             background-size: 200% 200%;
             animation: gradientMove 3s ease infinite;
             border: 1px dashed #a06eff;
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            justify-content: space-between;
+        }
+
+        .script-accordion.soon-box .script-accordion-header {
+            cursor: default;
         }
 
         @keyframes gradientMove {
@@ -345,10 +394,11 @@
             .destaque-ups h2 { font-size: 1.8rem; }
             .destaque-ups h2 span { font-size: 2.2rem; }
             .destaque-ups .link-container code { font-size: 0.9rem; }
+            .destaque-ups .copy-btn { font-size: 0.9rem; padding: 0.6rem 1.5rem; }
             .card { padding: 1.2rem; }
             .item-label { min-width: 70px; }
             .script-line { flex-direction: column; align-items: flex-start; }
-            .script-box.soon-box { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+            .copy-btn { align-self: flex-start; width: 100%; justify-content: center; }
             .link-text-btn { width: 100%; }
         }
     </style>
@@ -361,53 +411,154 @@
     <!-- 1. MELHORES UPS -->
     <div class="destaque-ups">
         <h2>Melhores Ups <span>🔥</span></h2>
-        <a href="https://discord.gg/AgXJyyVZAn" target="_blank" class="link-container">
-            <code>https://discord.gg/AgXJyyVZAn</code>
-        </a>
+        <div class="link-container">
+            <code id="link-destaque-ups">https://discord.gg/AgXJyyVZAn</code>
+            <button class="copy-btn" onclick="copiarTexto('https://discord.gg/AgXJyyVZAn', this)">📋 Copiar</button>
+        </div>
     </div>
 
     <div class="grid">
-        <!-- 2. SCRIPTS (COM BOTÃO COPIAR) -->
+        <!-- 2. SCRIPTS (COM MINI ABAS) -->
         <div class="card">
             <div class="card-header">
                 <span class="badge">SCRIPTS</span>
                 <span class="badge tutorial">Loadstring</span>
             </div>
 
-            <div class="script-box">
-                <div class="script-line">
-                    <span class="script-name">Mystic Hub</span>
-                    <code class="script-code" id="script-mystic">loadstring(game:HttpGet("https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/Mystic-Loader.lua"))()</code>
-                    <button class="copy-btn" data-copy='loadstring(game:HttpGet("https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/Mystic-Loader.lua"))()'>📋 Copiar</button>
+            <!-- Aba: Mystic Hub -->
+            <div class="script-accordion">
+                <div class="script-accordion-header" onclick="toggleAccordion(this)">
+                    <span>Mystic Hub</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="script-accordion-content">
+                    <div class="script-line">
+                        <code class="script-code">loadstring(game:HttpGet("https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/Mystic-Loader.lua"))()</code>
+                        <button class="copy-btn" onclick="copiarTexto('loadstring(game:HttpGet(&quot;https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/Mystic-Loader.lua&quot;))()', this)">📋 Copiar</button>
+                    </div>
                 </div>
             </div>
 
-            <div class="script-box">
-                <div class="script-line">
-                    <span class="script-name">Banana Hub</span>
-                    <code class="script-code" id="script-banana">loadstring(game:HttpGet("https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/Banana-Loader.lua"))()</code>
-                    <button class="copy-btn" data-copy='loadstring(game:HttpGet("https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/Banana-Loader.lua"))()'>📋 Copiar</button>
+            <!-- Aba: Banana Hub -->
+            <div class="script-accordion">
+                <div class="script-accordion-header" onclick="toggleAccordion(this)">
+                    <span>Banana Hub</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="script-accordion-content">
+                    <div class="script-line">
+                        <code class="script-code">loadstring(game:HttpGet("https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/Banana-Loader.lua"))()</code>
+                        <button class="copy-btn" onclick="copiarTexto('loadstring(game:HttpGet(&quot;https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/Banana-Loader.lua&quot;))()', this)">📋 Copiar</button>
+                    </div>
                 </div>
             </div>
 
-            <div class="script-box">
-                <div class="script-line">
-                    <span class="script-name">Banana Kaitun Leviathan</span>
-                    <code class="script-code" id="script-kaitun">loadstring(game:HttpGet("https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/-Kaitun-Leviathan-Loader.lua"))()</code>
-                    <button class="copy-btn" data-copy='loadstring(game:HttpGet("https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/-Kaitun-Leviathan-Loader.lua"))()'>📋 Copiar</button>
+            <!-- Aba: Banana Kaitun -->
+            <div class="script-accordion">
+                <div class="script-accordion-header" onclick="toggleAccordion(this)">
+                    <span>Banana Kaitun Leviathan</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="script-accordion-content">
+                    <div class="script-line">
+                        <code class="script-code">loadstring(game:HttpGet("https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/-Kaitun-Leviathan-Loader.lua"))()</code>
+                        <button class="copy-btn" onclick="copiarTexto('loadstring(game:HttpGet(&quot;https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/-Kaitun-Leviathan-Loader.lua&quot;))()', this)">📋 Copiar</button>
+                    </div>
                 </div>
             </div>
 
-            <!-- VXEZE HUB CRACK (EM BREVE) -->
-            <div class="script-box soon-box">
-                <div class="script-line" style="width: 100%;">
-                    <span class="script-name" style="color: #a06eff;">Vxeze Hub Crack</span>
+            <!-- Aba: 99 Noites -->
+            <div class="script-accordion">
+                <div class="script-accordion-header" onclick="toggleAccordion(this)">
+                    <span>99 Noites na Floresta</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="script-accordion-content">
+                    <div class="script-line">
+                        <code class="script-code">loadstring(game:HttpGet("https://raw.githubusercontent.com/Bliqe/Upload/refs/heads/main/Games/9NITF/63579552398.lua"))()</code>
+                        <button class="copy-btn" onclick="copiarTexto('loadstring(game:HttpGet(&quot;https://raw.githubusercontent.com/Bliqe/Upload/refs/heads/main/Games/9NITF/63579552398.lua&quot;))()', this)">📋 Copiar</button>
+                    </div>
+                    <div class="script-line">
+                        <code class="script-code">loadstring(game:HttpGet("https://pastefy.app/medDo58B/raw"))()</code>
+                        <button class="copy-btn" onclick="copiarTexto('loadstring(game:HttpGet(&quot;https://pastefy.app/medDo58B/raw&quot;))()', this)">📋 Copiar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aba: Steal a Brainrot -->
+            <div class="script-accordion">
+                <div class="script-accordion-header" onclick="toggleAccordion(this)">
+                    <span>Steal a Brainrot</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="script-accordion-content">
+                    <div class="script-line">
+                        <code class="script-code">loadstring(game:HttpGet("https://raw.githubusercontent.com/Bliqe/Upload/refs/heads/main/Games/RUB/67117346448.lua"))()</code>
+                        <button class="copy-btn" onclick="copiarTexto('loadstring(game:HttpGet(&quot;https://raw.githubusercontent.com/Bliqe/Upload/refs/heads/main/Games/RUB/67117346448.lua&quot;))()', this)">📋 Copiar</button>
+                    </div>
+                    <div class="script-line">
+                        <code class="script-code">loadstring(game:HttpGet("https://pastefy.app/bqh4Z2NK/raw"))()</code>
+                        <button class="copy-btn" onclick="copiarTexto('loadstring(game:HttpGet(&quot;https://pastefy.app/bqh4Z2NK/raw&quot;))()', this)">📋 Copiar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aba: Brookhaven -->
+            <div class="script-accordion">
+                <div class="script-accordion-header" onclick="toggleAccordion(this)">
+                    <span>Brookhaven</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="script-accordion-content">
+                    <div class="script-line">
+                        <code class="script-code">loadstring(game:HttpGet("https://pastefy.app/EvrWnPki/raw"))()</code>
+                        <button class="copy-btn" onclick="copiarTexto('loadstring(game:HttpGet(&quot;https://pastefy.app/EvrWnPki/raw&quot;))()', this)">📋 Copiar</button>
+                    </div>
+                    <div class="script-line">
+                        <code class="script-code">loadstring(game:HttpGet("https://pastefy.app/AVRSAiAv/raw"))()</code>
+                        <button class="copy-btn" onclick="copiarTexto('loadstring(game:HttpGet(&quot;https://pastefy.app/AVRSAiAv/raw&quot;))()', this)">📋 Copiar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aba: Counter Blox -->
+            <div class="script-accordion">
+                <div class="script-accordion-header" onclick="toggleAccordion(this)">
+                    <span>Counter Blox</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="script-accordion-content">
+                    <div class="script-line">
+                        <code class="script-code">loadstring(game:HttpGet("https://pastefy.app/R1RqI0uK/raw"))()</code>
+                        <button class="copy-btn" onclick="copiarTexto('loadstring(game:HttpGet(&quot;https://pastefy.app/R1RqI0uK/raw&quot;))()', this)">📋 Copiar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aba: Murder Mystery -->
+            <div class="script-accordion">
+                <div class="script-accordion-header" onclick="toggleAccordion(this)">
+                    <span>Murder Mystery</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="script-accordion-content">
+                    <div class="script-line">
+                        <code class="script-code">loadstring(game:HttpGet("https://pastefy.app/4RPRuxqi/raw"))()</code>
+                        <button class="copy-btn" onclick="copiarTexto('loadstring(game:HttpGet(&quot;https://pastefy.app/4RPRuxqi/raw&quot;))()', this)">📋 Copiar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VXEZE HUB CRACK (EM BREVE - SEM CLIQUE) -->
+            <div class="script-accordion soon-box">
+                <div class="script-accordion-header">
+                    <span style="color: #a06eff;">Vxeze Hub Crack</span>
                     <span class="soon-text">⏳ Em breve...</span>
                 </div>
             </div>
         </div>
 
-        <!-- 3. EXECUTORES PC (SEM BOTÃO COPIAR, SÓ LINK) -->
+        <!-- 3. EXECUTORES PC -->
         <div class="card">
             <div class="card-header">
                 <span class="badge">EXECUTORES PC</span>
@@ -467,7 +618,7 @@
             </div>
         </div>
 
-        <!-- 4. EXECUTORES MOBILE (SEM BOTÃO COPIAR, SÓ LINK) -->
+        <!-- 4. EXECUTORES MOBILE -->
         <div class="card">
             <div class="card-header">
                 <span class="badge">EXECUTORES MOBILE</span>
@@ -486,7 +637,7 @@
             </div>
         </div>
 
-        <!-- 5. MELHORES EMULADORES (SEM BOTÃO COPIAR, SÓ LINK) -->
+        <!-- 5. MELHORES EMULADORES -->
         <div class="card">
             <div class="card-header">
                 <span class="badge">MELHORES EMULADORES</span>
@@ -534,7 +685,7 @@
             </div>
         </div>
 
-        <!-- 6. COMPLEMENTOS PC (SEM BOTÃO COPIAR, SÓ LINK) -->
+        <!-- 6. COMPLEMENTOS PC -->
         <div class="card">
             <div class="card-header">
                 <span class="badge">COMPLEMENTOS PC</span>
@@ -576,7 +727,7 @@
             </div>
         </div>
 
-        <!-- 7. CLOUD (SEM BOTÃO COPIAR, SÓ LINK) -->
+        <!-- 7. CLOUD -->
         <div class="card">
             <div class="card-header">
                 <span class="badge">CLOUD</span>
@@ -604,40 +755,42 @@
     </div>
 
     <script>
-        (function() {
-            const copyButtons = document.querySelectorAll('.copy-btn');
+        // Função para copiar texto do botão
+        function copiarTexto(texto, botao) {
+            const textarea = document.createElement('textarea');
+            textarea.value = texto;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
 
-            function showCopied(btn) {
-                const originalText = btn.innerHTML;
-                btn.classList.add('copied');
-                btn.innerHTML = '✅ Copiado!';
-                setTimeout(() => {
-                    btn.classList.remove('copied');
-                    btn.innerHTML = originalText;
-                }, 1500);
-            }
+            const originalText = botao.innerHTML;
+            botao.classList.add('copied');
+            botao.innerHTML = '✅ Copiado!';
+            
+            setTimeout(() => {
+                botao.classList.remove('copied');
+                botao.innerHTML = originalText;
+            }, 1500);
+        }
 
-            copyButtons.forEach(btn => {
-                btn.addEventListener('click', async (e) => {
-                    e.preventDefault();
-                    const textToCopy = btn.getAttribute('data-copy');
-                    if (!textToCopy) return;
-
-                    try {
-                        await navigator.clipboard.writeText(textToCopy);
-                        showCopied(btn);
-                    } catch (err) {
-                        const textarea = document.createElement('textarea');
-                        textarea.value = textToCopy;
-                        document.body.appendChild(textarea);
-                        textarea.select();
-                        document.execCommand('copy');
-                        document.body.removeChild(textarea);
-                        showCopied(btn);
-                    }
+        // Função para abrir/fechar as mini abas
+        function toggleAccordion(element) {
+            // Pega a caixa inteira (o pai do header)
+            const accordion = element.parentElement;
+            
+            // Se já estiver aberto, só fecha
+            if (accordion.classList.contains('active')) {
+                accordion.classList.remove('active');
+            } else {
+                // Se não, fecha todos os outros primeiro (opcional, para não abrir vários)
+                document.querySelectorAll('.script-accordion').forEach(acc => {
+                    acc.classList.remove('active');
                 });
-            });
-        })();
+                // E abre o que foi clicado
+                accordion.classList.add('active');
+            }
+        }
     </script>
 </body>
-    </html>
+</html>
