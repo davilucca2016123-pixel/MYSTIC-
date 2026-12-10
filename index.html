@@ -191,6 +191,12 @@
             border-color: #9370db;
         }
 
+        .badge.soon {
+            background: #6b2a1e;
+            border-color: #b95d3d;
+            color: #ffdcb8;
+        }
+
         .item {
             display: flex;
             align-items: center;
@@ -294,6 +300,35 @@
             flex: 1;
         }
 
+        /* ESTILO ESPECIAL PARA O "EM BREVE" */
+        .script-box.soon-box {
+            background: linear-gradient(90deg, #1a0b2e, #2e1b4a, #1a0b2e);
+            background-size: 200% 200%;
+            animation: gradientMove 3s ease infinite;
+            border: 1px dashed #a06eff;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .soon-text {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1rem;
+            color: #d9b3ff;
+            font-weight: bold;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
         .footer {
             margin-top: 3rem;
             font-size: 0.8rem;
@@ -315,6 +350,7 @@
             .item-label { min-width: 70px; }
             .script-line { flex-direction: column; align-items: flex-start; }
             .copy-btn { align-self: flex-start; }
+            .script-box.soon-box { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
         }
     </style>
 </head>
@@ -577,6 +613,14 @@
                     <button class="copy-btn" data-copy='loadstring(game:HttpGet("https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/-Kaitun-Leviathan-Loader.lua"))()'>📋 Copiar</button>
                 </div>
             </div>
+
+            <!-- NOVO SCRIPT: VXEZE HUB CRACK (EM BREVE) -->
+            <div class="script-box soon-box">
+                <div class="script-line" style="width: 100%;">
+                    <span class="script-name" style="color: #a06eff;">Vxeze Hub Crack</span>
+                    <span class="soon-text">⏳ Em breve...</span>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -620,4 +664,5 @@
             });
         })();
     </script>
-</body
+</body>
+</html>
