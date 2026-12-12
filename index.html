@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mystic Community</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
         body { background: radial-gradient(circle at 20% 30%, #1a0b2e, #0b0515); min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 2rem 1rem; color: #e9e2f5; }
         
         h1 { font-size: 3rem; font-weight: 800; letter-spacing: 2px; background: linear-gradient(135deg, #d9b3ff, #a55eea, #7d3ce8); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 1rem; text-align: center; filter: drop-shadow(0 0 12px #7d3ce8); }
         .subtitle { font-size: 1.2rem; color: #b9a7d9; margin-bottom: 2rem; text-align: center; border-bottom: 1px solid #3e2a5e; padding-bottom: 0.8rem; width: 100%; max-width: 700px; }
 
-        /* TELA DE BLOQUEIO */
+        /* --- TELA DE BLOQUEIO --- */
         #telaBloqueio { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(11, 5, 21, 0.98); z-index: 9999; display: flex; justify-content: center; align-items: center; backdrop-filter: blur(10px); }
         .bloqueio-box { background: #1e1230; border: 2px solid #a06eff; border-radius: 20px; padding: 3rem 2rem; text-align: center; width: 90%; max-width: 450px; box-shadow: 0 0 30px rgba(160, 110, 255, 0.4); }
         .bloqueio-box h2 { color: #fff; margin-bottom: 1rem; font-size: 1.6rem; }
@@ -23,30 +23,26 @@
         .bloqueio-box button:hover { background: #9a5eff; }
         #msgErro { color: #ff6b6b; margin-top: 1rem; font-weight: bold; font-size: 0.9rem; }
 
-        /* SITE */
+        /* --- SITE --- */
         .destaque-ups { width: 100%; max-width: 850px; background: linear-gradient(135deg, rgba(40, 20, 70, 0.9), rgba(20, 10, 35, 0.9)); border: 2px solid #a06eff; border-radius: 24px; padding: 2rem; margin-bottom: 2.5rem; box-shadow: 0 0 30px rgba(160, 110, 255, 0.4), 0 0 0 4px rgba(140, 70, 255, 0.1); display: flex; flex-direction: column; align-items: center; gap: 1.2rem; text-align: center; }
         .destaque-ups h2 { font-size: 2.5rem; font-weight: 800; color: #ffffff; text-shadow: 0 0 15px #a06eff; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; }
-        .destaque-ups h2 span { font-size: 3rem; }
         .destaque-ups .link-container { display: flex; align-items: center; gap: 1rem; width: 100%; max-width: 600px; background: #030107; padding: 0.8rem 1.5rem; border-radius: 50px; border: 2px solid #7d3ce8; box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8); flex-wrap: wrap; justify-content: center; }
         .destaque-ups .link-container code { font-family: 'JetBrains Mono', monospace; font-size: 1.2rem; color: #dccaff; font-weight: 600; word-break: break-all; flex: 1; text-align: center; }
         .destaque-ups .copy-btn { background: #7d3ce8; border: 2px solid #b28aff; color: #ffffff; padding: 0.8rem 2rem; border-radius: 50px; font-size: 1.1rem; font-weight: 800; cursor: pointer; transition: all 0.2s; text-transform: uppercase; box-shadow: 0 4px 15px rgba(125, 60, 232, 0.5); }
-        .destaque-ups .copy-btn:hover { background: #9a5eff; box-shadow: 0 0 20px #a06eff; transform: scale(1.05); }
         .grid { display: flex; flex-direction: column; gap: 1.8rem; width: 100%; max-width: 850px; }
         .card { background: rgba(20, 10, 35, 0.75); backdrop-filter: blur(10px); border: 1px solid #4a2d7a; border-radius: 24px; padding: 1.5rem 1.8rem; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(140, 70, 255, 0.1); transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s; }
         .card-header { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.2rem; }
-        .badge { background: #3b1e6b; color: #e0ccff; font-size: 0.8rem; font-weight: 600; padding: 0.25rem 0.9rem; border-radius: 30px; border: 1px solid #7d5cb0; letter-spacing: 0.3px; }
+        .badge { background: #3b1e6b; color: #e0ccff; font-size: 0.8rem; font-weight: 600; padding: 0.25rem 0.9rem; border-radius: 30px; border: 1px solid #7d5cb0; }
         .badge.free { background: #1d4d2e; border-color: #3f9e5a; color: #b6f0c5; }
         .badge.unc { background: #1b3b5c; border-color: #3d7eb9; color: #b8dcff; }
         .badge.tutorial { background: #43315c; border-color: #9370db; }
         .item { display: flex; align-items: center; flex-wrap: wrap; gap: 0.8rem; padding: 0.5rem 0; border-bottom: 1px dashed #342450; }
-        .item:last-child { border-bottom: none; }
         .item-label { font-weight: 600; color: #cbb8f0; min-width: 100px; }
-        .link-text-btn { background: #1e1230; padding: 0.6rem 1.2rem; border-radius: 40px; font-family: 'JetBrains Mono', 'Fira Code', monospace; font-size: 0.9rem; word-break: break-all; color: #dccaff; border: 1px solid #48326b; flex: 1 1 200px; text-decoration: none; display: flex; align-items: center; justify-content: space-between; transition: all 0.2s; cursor: pointer; }
+        .link-text-btn { background: #1e1230; padding: 0.6rem 1.2rem; border-radius: 40px; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; color: #dccaff; border: 1px solid #48326b; flex: 1 1 200px; text-decoration: none; display: flex; align-items: center; justify-content: space-between; transition: all 0.2s; cursor: pointer; }
         .link-text-btn:hover { background: #2e1b4a; border-color: #b28aff; color: #ffffff; box-shadow: 0 0 12px #7d3ce8; transform: translateX(3px); }
-        .link-text-btn::after { content: '↗'; font-size: 1.1rem; font-weight: bold; color: #a06eff; margin-left: 10px; }
-        .script-accordion { background: #0e0818; border-radius: 18px; margin-bottom: 1rem; border: 1px solid #3f2a63; overflow: hidden; transition: all 0.3s ease; }
-        .script-accordion-header { padding: 1rem 1.2rem; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 700; color: #dbbdff; font-size: 1.1rem; transition: background 0.2s; user-select: none; }
-        .script-accordion-header:hover { background: #1a0b2e; }
+        .link-text-btn::after { content: '↗'; font-size: 1.1rem; color: #a06eff; margin-left: 10px; }
+        .script-accordion { background: #0e0818; border-radius: 18px; margin-bottom: 1rem; border: 1px solid #3f2a63; overflow: hidden; }
+        .script-accordion-header { padding: 1rem 1.2rem; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 700; color: #dbbdff; font-size: 1.1rem; }
         .script-accordion-header .arrow { font-size: 1.2rem; color: #a06eff; transition: transform 0.3s; }
         .script-accordion.active .script-accordion-header .arrow { transform: rotate(180deg); }
         .script-accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; padding: 0 1.2rem; }
@@ -55,23 +51,9 @@
         .script-line:first-child { border-top: none; padding-top: 0; }
         .script-sub-name { width: 100%; font-weight: bold; color: #b9a7d9; font-size: 0.95rem; margin-bottom: 0.3rem; }
         .script-code { background: #030107; padding: 0.8rem 1rem; border-radius: 12px; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #b299e6; word-break: break-all; border: 1px solid #2f1f4a; flex: 1; min-width: 200px; }
-        .copy-btn { background: #2e1b4a; border: 1px solid #7a5bb5; color: #e4d3ff; padding: 0.5rem 1.2rem; border-radius: 40px; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s; white-space: nowrap; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5); }
+        .copy-btn { background: #2e1b4a; border: 1px solid #7a5bb5; color: #e4d3ff; padding: 0.5rem 1.2rem; border-radius: 40px; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s; white-space: nowrap; }
         .copy-btn:hover { background: #4a2b75; border-color: #b28aff; color: #ffffff; box-shadow: 0 0 12px #7d3ce8; }
-        .copy-btn.copied { background: #2b6b3c; border-color: #5fdb7a; color: #e0ffe6; }
         .footer { margin-top: 3rem; font-size: 0.8rem; color: #5a4a72; text-align: center; border-top: 1px solid #2a1a40; padding-top: 1.5rem; width: 100%; max-width: 850px; }
-
-        @media (max-width: 600px) {
-            h1 { font-size: 2rem; }
-            .destaque-ups h2 { font-size: 1.8rem; }
-            .destaque-ups h2 span { font-size: 2.2rem; }
-            .destaque-ups .link-container code { font-size: 0.9rem; }
-            .destaque-ups .copy-btn { font-size: 0.9rem; padding: 0.6rem 1.5rem; }
-            .card { padding: 1.2rem; }
-            .item-label { min-width: 70px; }
-            .script-line { flex-direction: column; align-items: flex-start; }
-            .copy-btn { align-self: flex-start; width: 100%; justify-content: center; }
-            .link-text-btn { width: 100%; }
-        }
     </style>
 </head>
 <body>
@@ -82,8 +64,8 @@
             <h2>🔒 Site Bloqueado</h2>
             <p>Para acessar o Mystic Community, você precisa de uma Key.</p>
             
-            <!-- COLOQUE O LINK DO SITE ESCOLHEDOR AQUI -->
-            <a href="https://encurtador-sooty.vercel.app/" target="_blank" class="btn-encurtador">Pegar Key no Encurtador</a>
+            <!-- COLOQUE O LINK DO ENCURTADOR AQUI -->
+            <a href="https://encurtador-sooty.vercel.app/">Passar pelo Encurtador e Pegar Key</a>
             
             <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">Já tem a key? Cole abaixo:</p>
             <input type="text" id="keyAcesso" placeholder="Cole sua Key aqui">
@@ -105,7 +87,7 @@
     </div>
 
     <div class="grid">
-        <!-- SCRIPTS -->
+        <!-- SCRIPTS (COM MINI ABAS) -->
         <div class="card">
             <div class="card-header">
                 <span class="badge">SCRIPTS</span>
@@ -244,19 +226,38 @@
                     <span class="badge free">Key: Free</span>
                     <span class="badge unc">99% UNC</span>
                 </div>
-                <div class="item"><span class="item-label">Download</span><a href="https://fgd8.short.gy/VELOCITY" target="_blank" class="link-text-btn">https://fgd8.short.gy/VELOCITY</a></div>
-                <div class="item"><span class="item-label">Tutorial</span><a href="https://youtu.be/nHIoVNCXTfc?si=5OpvenImub3m2Ojk" target="_blank" class="link-text-btn">https://youtu.be/nHIoVNCXTfc...</a></div>
-                <div class="item"><span class="item-label">Servidor</span><a href="https://discord.gg/velocityide" target="_blank" class="link-text-btn">https://discord.gg/velocityide</a></div>
+                <div class="item">
+                    <span class="item-label">Download</span>
+                    <a href="https://fgd8.short.gy/VELOCITY" target="_blank" class="link-text-btn">https://fgd8.short.gy/VELOCITY</a>
+                </div>
+                <div class="item">
+                    <span class="item-label">Tutorial</span>
+                    <a href="https://youtu.be/nHIoVNCXTfc?si=5OpvenImub3m2Ojk" target="_blank" class="link-text-btn">https://youtu.be/nHIoVNCXTfc...</a>
+                </div>
+                <div class="item">
+                    <span class="item-label">Servidor</span>
+                    <a href="https://discord.gg/velocityide" target="_blank" class="link-text-btn">https://discord.gg/velocityide</a>
+                </div>
             </div>
-            <div>
+
+            <div style="margin-bottom: 1.8rem;">
                 <div style="display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.8rem;">
                     <span style="font-size: 1.5rem; font-weight: 800; color: #d9b3ff;">Real</span>
                     <span class="badge free">Key: Free</span>
                     <span class="badge unc">99% UNC</span>
                 </div>
-                <div class="item"><span class="item-label">Download</span><a href="https://projectreal.gg/download/" target="_blank" class="link-text-btn">https://projectreal.gg/download/</a></div>
-                <div class="item"><span class="item-label">Tutorial</span><a href="https://youtu.be/Ip0TMtx0Yoc?si=SGYYVrRB41R__zsz" target="_blank" class="link-text-btn">https://youtu.be/Ip0TMtx0Yoc...</a></div>
-                <div class="item"><span class="item-label">Servidor</span><a href="https://discord.gg/projectreal" target="_blank" class="link-text-btn">https://discord.gg/projectreal</a></div>
+                <div class="item">
+                    <span class="item-label">Download</span>
+                    <a href="https://projectreal.gg/download/" target="_blank" class="link-text-btn">https://projectreal.gg/download/</a>
+                </div>
+                <div class="item">
+                    <span class="item-label">Tutorial</span>
+                    <a href="https://youtu.be/Ip0TMtx0Yoc?si=SGYYVrRB41R__zsz" target="_blank" class="link-text-btn">https://youtu.be/Ip0TMtx0Yoc...</a>
+                </div>
+                <div class="item">
+                    <span class="item-label">Servidor</span>
+                    <a href="https://discord.gg/projectreal" target="_blank" class="link-text-btn">https://discord.gg/projectreal</a>
+                </div>
             </div>
         </div>
 
@@ -268,7 +269,10 @@
                     <span style="font-size: 1.5rem; font-weight: 800; color: #d9b3ff;">Delta Executor</span>
                     <span class="badge free">Key: Sem Key</span>
                 </div>
-                <div class="item" style="border-bottom: none;"><span class="item-label">Download</span><a href="https://lua.paramore.su/deltac/Delta-2.748.1526-02.apk?kawaiimogsdelta" target="_blank" class="link-text-btn">https://lua.paramore.su/deltac/Delta-2.748.1526-02.apk</a></div>
+                <div class="item" style="border-bottom: none;">
+                    <span class="item-label">Download</span>
+                    <a href="https://lua.paramore.su/deltac/Delta-2.748.1526-02.apk?kawaiimogsdelta" target="_blank" class="link-text-btn">https://lua.paramore.su/deltac/Delta-2.748.1526-02.apk</a>
+                </div>
             </div>
         </div>
 
@@ -279,25 +283,40 @@
                 <div style="display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.8rem;">
                     <span style="font-size: 1.5rem; font-weight: 800; color: #d9b3ff;">MEMUPlayer</span>
                 </div>
-                <div class="item" style="border-bottom: none;"><span class="item-label">Download</span><a href="https://www.memuplay.com/" target="_blank" class="link-text-btn">https://www.memuplay.com/</a></div>
+                <div class="item" style="border-bottom: none;">
+                    <span class="item-label">Download</span>
+                    <a href="https://www.memuplay.com/" target="_blank" class="link-text-btn">https://www.memuplay.com/</a>
+                </div>
             </div>
             <div style="margin-bottom: 1.5rem;">
                 <div style="display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.8rem;">
                     <span style="font-size: 1.5rem; font-weight: 800; color: #d9b3ff;">LDPlayer</span>
                 </div>
-                <div class="item"><span class="item-label">Download</span><a href="https://pt.ldplayer.net/versions" target="_blank" class="link-text-btn">https://pt.ldplayer.net/versions</a></div>
-                <div class="item" style="border-bottom: none;"><span class="item-label">Tutorial</span><a href="https://www.youtube.com/watch?v=mZIbvxcm7lg&t=1s" target="_blank" class="link-text-btn">https://www.youtube.com/watch?v=...</a></div>
+                <div class="item">
+                    <span class="item-label">Download</span>
+                    <a href="https://pt.ldplayer.net/versions" target="_blank" class="link-text-btn">https://pt.ldplayer.net/versions</a>
+                </div>
+                <div class="item" style="border-bottom: none;">
+                    <span class="item-label">Tutorial</span>
+                    <a href="https://www.youtube.com/watch?v=mZIbvxcm7lg&t=1s" target="_blank" class="link-text-btn">https://www.youtube.com/watch?v=...</a>
+                </div>
             </div>
             <div>
                 <div style="display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.8rem;">
                     <span style="font-size: 1.5rem; font-weight: 800; color: #d9b3ff;">MUMUPlayer</span>
                 </div>
-                <div class="item"><span class="item-label">Download</span><a href="https://fgd8.short.gy/DownloadMuMuPlayer" target="_blank" class="link-text-btn">https://fgd8.short.gy/DownloadMuMuPlayer</a></div>
-                <div class="item" style="border-bottom: none;"><span class="item-label">Tutorial</span><a href="https://youtu.be/T00PEg7MdL4?si=lYOvvQW9DnvUtDQD" target="_blank" class="link-text-btn">https://youtu.be/T00PEg7MdL4...</a></div>
+                <div class="item">
+                    <span class="item-label">Download</span>
+                    <a href="https://fgd8.short.gy/DownloadMuMuPlayer" target="_blank" class="link-text-btn">https://fgd8.short.gy/DownloadMuMuPlayer</a>
+                </div>
+                <div class="item" style="border-bottom: none;">
+                    <span class="item-label">Tutorial</span>
+                    <a href="https://youtu.be/T00PEg7MdL4?si=lYOvvQW9DnvUtDQD" target="_blank" class="link-text-btn">https://youtu.be/T00PEg7MdL4...</a>
+                </div>
             </div>
         </div>
 
-        <!-- COMPLEMENTOS -->
+        <!-- COMPLEMENTOS PC -->
         <div class="card">
             <div class="card-header"><span class="badge">COMPLEMENTOS PC</span></div>
             <div class="item"><span class="item-label">FishTrap</span><a href="https://www.fishstrap.app/" target="_blank" class="link-text-btn">https://www.fishstrap.app/</a></div>
@@ -335,7 +354,7 @@
                 const response = await fetch(API_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ action: "validar_key", key: key })
+                    body: JSON.stringify({ action: "verificar_acesso", key: key })
                 });
                 const data = await response.json();
 
@@ -384,4 +403,4 @@
         }
     </script>
 </body>
-                                                       </html>
+</html>
