@@ -1,406 +1,55 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mystic Community</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-        body { background: radial-gradient(circle at 20% 30%, #1a0b2e, #0b0515); min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 2rem 1rem; color: #e9e2f5; }
+<!-- COLOQUE ISSO LOGO NO INÍCIO DO <BODY> -->
+<div id="telaBloqueio" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(11, 5, 21, 0.98); z-index: 9999; display: flex; justify-content: center; align-items: center; backdrop-filter: blur(10px);">
+    <div style="background: #1e1230; border: 2px solid #a06eff; border-radius: 20px; padding: 3rem 2rem; text-align: center; width: 90%; max-width: 450px; box-shadow: 0 0 30px rgba(160, 110, 255, 0.4);">
+        <h2 style="color: #fff; margin-bottom: 1rem; font-size: 1.6rem;">🔒 Site Bloqueado</h2>
+        <p style="color: #b9a7d9; margin-bottom: 1.5rem; font-size: 1rem;">Para acessar, você precisa de uma Key.</p>
         
-        h1 { font-size: 3rem; font-weight: 800; letter-spacing: 2px; background: linear-gradient(135deg, #d9b3ff, #a55eea, #7d3ce8); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 1rem; text-align: center; filter: drop-shadow(0 0 12px #7d3ce8); }
-        .subtitle { font-size: 1.2rem; color: #b9a7d9; margin-bottom: 2rem; text-align: center; border-bottom: 1px solid #3e2a5e; padding-bottom: 0.8rem; width: 100%; max-width: 700px; }
-
-        /* --- TELA DE BLOQUEIO --- */
-        #telaBloqueio { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(11, 5, 21, 0.98); z-index: 9999; display: flex; justify-content: center; align-items: center; backdrop-filter: blur(10px); }
-        .bloqueio-box { background: #1e1230; border: 2px solid #a06eff; border-radius: 20px; padding: 3rem 2rem; text-align: center; width: 90%; max-width: 450px; box-shadow: 0 0 30px rgba(160, 110, 255, 0.4); }
-        .bloqueio-box h2 { color: #fff; margin-bottom: 1rem; font-size: 1.6rem; }
-        .bloqueio-box p { color: #b9a7d9; margin-bottom: 1.5rem; font-size: 1rem; }
-        .btn-encurtador { display: block; width: 100%; padding: 1rem; border-radius: 10px; background: #00d4ff; color: #000; font-weight: bold; text-decoration: none; margin-bottom: 1.5rem; box-sizing: border-box; transition: 0.2s; }
-        .btn-encurtador:hover { background: #00e6ff; transform: scale(1.02); }
-        .bloqueio-box input { width: 100%; padding: 1rem; border-radius: 10px; border: 1px solid #4a2d7a; background: #0e0818; color: #fff; margin-bottom: 1rem; outline: none; box-sizing: border-box; font-size: 1rem; }
-        .bloqueio-box button { width: 100%; padding: 1rem; border-radius: 10px; background: #7d3ce8; color: #fff; font-weight: bold; border: none; cursor: pointer; font-size: 1.1rem; transition: 0.2s; }
-        .bloqueio-box button:hover { background: #9a5eff; }
-        #msgErro { color: #ff6b6b; margin-top: 1rem; font-weight: bold; font-size: 0.9rem; }
-
-        /* --- SITE --- */
-        .destaque-ups { width: 100%; max-width: 850px; background: linear-gradient(135deg, rgba(40, 20, 70, 0.9), rgba(20, 10, 35, 0.9)); border: 2px solid #a06eff; border-radius: 24px; padding: 2rem; margin-bottom: 2.5rem; box-shadow: 0 0 30px rgba(160, 110, 255, 0.4), 0 0 0 4px rgba(140, 70, 255, 0.1); display: flex; flex-direction: column; align-items: center; gap: 1.2rem; text-align: center; }
-        .destaque-ups h2 { font-size: 2.5rem; font-weight: 800; color: #ffffff; text-shadow: 0 0 15px #a06eff; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; }
-        .destaque-ups .link-container { display: flex; align-items: center; gap: 1rem; width: 100%; max-width: 600px; background: #030107; padding: 0.8rem 1.5rem; border-radius: 50px; border: 2px solid #7d3ce8; box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8); flex-wrap: wrap; justify-content: center; }
-        .destaque-ups .link-container code { font-family: 'JetBrains Mono', monospace; font-size: 1.2rem; color: #dccaff; font-weight: 600; word-break: break-all; flex: 1; text-align: center; }
-        .destaque-ups .copy-btn { background: #7d3ce8; border: 2px solid #b28aff; color: #ffffff; padding: 0.8rem 2rem; border-radius: 50px; font-size: 1.1rem; font-weight: 800; cursor: pointer; transition: all 0.2s; text-transform: uppercase; box-shadow: 0 4px 15px rgba(125, 60, 232, 0.5); }
-        .grid { display: flex; flex-direction: column; gap: 1.8rem; width: 100%; max-width: 850px; }
-        .card { background: rgba(20, 10, 35, 0.75); backdrop-filter: blur(10px); border: 1px solid #4a2d7a; border-radius: 24px; padding: 1.5rem 1.8rem; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(140, 70, 255, 0.1); transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s; }
-        .card-header { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.2rem; }
-        .badge { background: #3b1e6b; color: #e0ccff; font-size: 0.8rem; font-weight: 600; padding: 0.25rem 0.9rem; border-radius: 30px; border: 1px solid #7d5cb0; }
-        .badge.free { background: #1d4d2e; border-color: #3f9e5a; color: #b6f0c5; }
-        .badge.unc { background: #1b3b5c; border-color: #3d7eb9; color: #b8dcff; }
-        .badge.tutorial { background: #43315c; border-color: #9370db; }
-        .item { display: flex; align-items: center; flex-wrap: wrap; gap: 0.8rem; padding: 0.5rem 0; border-bottom: 1px dashed #342450; }
-        .item-label { font-weight: 600; color: #cbb8f0; min-width: 100px; }
-        .link-text-btn { background: #1e1230; padding: 0.6rem 1.2rem; border-radius: 40px; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; color: #dccaff; border: 1px solid #48326b; flex: 1 1 200px; text-decoration: none; display: flex; align-items: center; justify-content: space-between; transition: all 0.2s; cursor: pointer; }
-        .link-text-btn:hover { background: #2e1b4a; border-color: #b28aff; color: #ffffff; box-shadow: 0 0 12px #7d3ce8; transform: translateX(3px); }
-        .link-text-btn::after { content: '↗'; font-size: 1.1rem; color: #a06eff; margin-left: 10px; }
-        .script-accordion { background: #0e0818; border-radius: 18px; margin-bottom: 1rem; border: 1px solid #3f2a63; overflow: hidden; }
-        .script-accordion-header { padding: 1rem 1.2rem; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 700; color: #dbbdff; font-size: 1.1rem; }
-        .script-accordion-header .arrow { font-size: 1.2rem; color: #a06eff; transition: transform 0.3s; }
-        .script-accordion.active .script-accordion-header .arrow { transform: rotate(180deg); }
-        .script-accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; padding: 0 1.2rem; }
-        .script-accordion.active .script-accordion-content { max-height: 2000px; padding-bottom: 1.2rem; padding-top: 0.5rem; border-top: 1px solid #2f1f4a; }
-        .script-line { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.8rem; padding-top: 0.5rem; border-top: 1px dashed #2f1f4a; }
-        .script-line:first-child { border-top: none; padding-top: 0; }
-        .script-sub-name { width: 100%; font-weight: bold; color: #b9a7d9; font-size: 0.95rem; margin-bottom: 0.3rem; }
-        .script-code { background: #030107; padding: 0.8rem 1rem; border-radius: 12px; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #b299e6; word-break: break-all; border: 1px solid #2f1f4a; flex: 1; min-width: 200px; }
-        .copy-btn { background: #2e1b4a; border: 1px solid #7a5bb5; color: #e4d3ff; padding: 0.5rem 1.2rem; border-radius: 40px; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s; white-space: nowrap; }
-        .copy-btn:hover { background: #4a2b75; border-color: #b28aff; color: #ffffff; box-shadow: 0 0 12px #7d3ce8; }
-        .footer { margin-top: 3rem; font-size: 0.8rem; color: #5a4a72; text-align: center; border-top: 1px solid #2a1a40; padding-top: 1.5rem; width: 100%; max-width: 850px; }
-    </style>
-</head>
-<body>
-
-    <!-- TELA DE BLOQUEIO -->
-    <div id="telaBloqueio">
-        <div class="bloqueio-box">
-            <h2>🔒 Site Bloqueado</h2>
-            <p>Para acessar o Mystic Community, você precisa de uma Key.</p>
-            
-            <!-- COLOQUE O LINK DO ENCURTADOR AQUI -->
-            <a href="https://link-target.net/11144979/OqODJoO9NEBV" target="_blank" class="btn-encurtador">Passar pelo Encurtador e Pegar Key</a>
-            
-            <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">Já tem a key? Cole abaixo:</p>
-            <input type="text" id="keyAcesso" placeholder="Cole sua Key aqui">
-            <button onclick="validarAcesso()">Validar e Entrar</button>
-            <div id="msgErro"></div>
-        </div>
+        <!-- LINK DO SITE ESCOLHEDOR AQUI -->
+        <a href="https://encurtador-sooty.vercel.app/" target="_blank" style="display: block; width: 100%; padding: 1rem; border-radius: 10px; background: #00d4ff; color: #000; font-weight: bold; text-decoration: none; margin-bottom: 1.5rem; box-sizing: border-box;">Pegar Key no Encurtador</a>
+        
+        <p style="color: #b9a7d9; margin-bottom: 1rem; font-size: 0.9rem;">Já tem a key? Cole abaixo:</p>
+        <input type="text" id="keyAcesso" placeholder="Cole sua Key aqui" style="width: 100%; padding: 1rem; border-radius: 10px; border: 1px solid #4a2d7a; background: #0e0818; color: #fff; margin-bottom: 1rem; outline: none; box-sizing: border-box;">
+        <button onclick="validarAcesso()" style="width: 100%; padding: 1rem; border-radius: 10px; background: #7d3ce8; color: #fff; font-weight: bold; border: none; cursor: pointer; font-size: 1.1rem;">Validar e Entrar</button>
+        <div id="msgErro" style="color: #ff6b6b; margin-top: 1rem; font-weight: bold; font-size: 0.9rem;"></div>
     </div>
+</div>
 
-    <!-- SITE -->
-    <h1>Mystic Community</h1>
-    <div class="subtitle">✦ Executores, emuladores, clouds e scripts ✦</div>
+<!-- O RESTO DO SEU SITE (SEUS SCRIPTS, EXECUTORES, ETC) FICA AQUI EMBAIXO -->
 
-    <div class="destaque-ups">
-        <h2>Melhores Ups <span>🔥</span></h2>
-        <div class="link-container">
-            <code id="link-destaque-ups">https://discord.gg/AgXJyyVZAn</code>
-            <button class="copy-btn" onclick="copiarTexto('https://discord.gg/AgXJyyVZAn', this)">📋 Copiar</button>
-        </div>
-    </div>
+<!-- SCRIPT DE VALIDAÇÃO (NO FINAL DO BODY) -->
+<script>
+    // COLOQUE SEU LINK /EXEC AQUI
+    const API_URL = "https://script.google.com/macros/s/AKfycbxZTwxaEM60UaAuXZ_VrUNQllp9yF2kx3aVPQFkr2g4MTdkqzT_N7VEKNkvRZ-qrxE7/exec";
 
-    <div class="grid">
-        <!-- SCRIPTS (COM MINI ABAS) -->
-        <div class="card">
-            <div class="card-header">
-                <span class="badge">SCRIPTS</span>
-                <span class="badge tutorial">Loadstring</span>
-            </div>
+    async function validarAcesso() {
+        const key = document.getElementById('keyAcesso').value.trim();
+        const msgErro = document.getElementById('msgErro');
 
-            <div class="script-accordion">
-                <div class="script-accordion-header" onclick="toggleAccordion(this)">
-                    <span>Blox Fruits</span>
-                    <span class="arrow">▼</span>
-                </div>
-                <div class="script-accordion-content">
-                    
-                    <div class="script-sub-name">Mystic Hub</div>
-                    <div class="script-line">
-                        <code class="script-code">loadstring(game:HttpGet("https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/Mystic-Loader.lua"))()</code>
-                        <button class="copy-btn" onclick="copiarTexto('loadstring(game:HttpGet(&quot;https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/Mystic-Loader.lua&quot;))()', this)">📋 Copiar</button>
-                    </div>
+        if (!key) { msgErro.textContent = "Cole a Key primeiro!"; return; }
+        msgErro.textContent = "Verificando...";
 
-                    <div class="script-sub-name">Banana Hub</div>
-                    <div class="script-line">
-                        <code class="script-code">loadstring(game:HttpGet("https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/Banana-Loader.lua"))()</code>
-                        <button class="copy-btn" onclick="copiarTexto('loadstring(game:HttpGet(&quot;https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/Banana-Loader.lua&quot;))()', this)">📋 Copiar</button>
-                    </div>
+        try {
+            const response = await fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ action: "validar_key", key: key })
+            });
+            const data = await response.json();
 
-                    <div class="script-sub-name">Banana Kaitun Leviathan</div>
-                    <div class="script-line">
-                        <code class="script-code">loadstring(game:HttpGet("https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/-Kaitun-Leviathan-Loader.lua"))()</code>
-                        <button class="copy-btn" onclick="copiarTexto('loadstring(game:HttpGet(&quot;https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/-Kaitun-Leviathan-Loader.lua&quot;))()', this)">📋 Copiar</button>
-                    </div>
-
-                    <div class="script-sub-name">Vxeze Hub Crack</div>
-                    <div class="script-line">
-                        <code class="script-code">loadstring(game:HttpGet("https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/Vxeze-Loader.lua"))()</code>
-                        <button class="copy-btn" onclick="copiarTexto('loadstring(game:HttpGet(&quot;https://raw.githubusercontent.com/v9967109-droid/Zyntrix/refs/heads/main/Vxeze-Loader.lua&quot;))()', this)">📋 Copiar</button>
-                    </div>
-
-                    <div class="script-sub-name">Draco Hub</div>
-                    <div class="script-line">
-                        <code class="script-code">loadstring(game:HttpGet("https://raw.githubusercontent.com/RealRyx/MainDraco/refs/heads/main/DracoMain.lua"))()</code>
-                        <button class="copy-btn" onclick="copiarTexto('loadstring(game:HttpGet(&quot;https://raw.githubusercontent.com/RealRyx/MainDraco/refs/heads/main/DracoMain.lua&quot;))()', this)">📋 Copiar</button>
-                    </div>
-
-                    <div class="script-sub-name">Arc Hub</div>
-                    <div class="script-line">
-                        <code class="script-code">loadstring(game:HttpGet("https://raw.githubusercontent.com/bloxfruitsnokey/Arcylic/refs/heads/main/ARC/script.luau"))()</code>
-                        <button class="copy-btn" onclick="copiarTexto('loadstring(game:HttpGet(&quot;https://raw.githubusercontent.com/bloxfruitsnokey/Arcylic/refs/heads/main/ARC/script.luau&quot;))()', this)">📋 Copiar</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="script-accordion">
-                <div class="script-accordion-header" onclick="toggleAccordion(this)">
-                    <span>99 Noites na Floresta</span>
-                    <span class="arrow">▼</span>
-                </div>
-                <div class="script-accordion-content">
-                    <div class="script-line">
-                        <code class="script-code">loadstring(game:HttpGet("https://raw.githubusercontent.com/Bliqe/Upload/refs/heads/main/Games/9NITF/63579552398.lua"))()</code>
-                        <button class="copy-btn" onclick="copiarTexto('loadstring(game:HttpGet(&quot;https://raw.githubusercontent.com/Bliqe/Upload/refs/heads/main/Games/9NITF/63579552398.lua&quot;))()', this)">📋 Copiar</button>
-                    </div>
-                    <div class="script-line">
-                        <code class="script-code">loadstring(game:HttpGet("https://pastefy.app/medDo58B/raw"))()</code>
-                        <button class="copy-btn" onclick="copiarTexto('loadstring(game:HttpGet(&quot;https://pastefy.app/medDo58B/raw&quot;))()', this)">📋 Copiar</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="script-accordion">
-                <div class="script-accordion-header" onclick="toggleAccordion(this)">
-                    <span>Steal a Brainrot</span>
-                    <span class="arrow">▼</span>
-                </div>
-                <div class="script-accordion-content">
-                    <div class="script-line">
-                        <code class="script-code">loadstring(game:HttpGet("https://raw.githubusercontent.com/Bliqe/Upload/refs/heads/main/Games/RUB/67117346448.lua"))()</code>
-                        <button class="copy-btn" onclick="copiarTexto('loadstring(game:HttpGet(&quot;https://raw.githubusercontent.com/Bliqe/Upload/refs/heads/main/Games/RUB/67117346448.lua&quot;))()', this)">📋 Copiar</button>
-                    </div>
-                    <div class="script-line">
-                        <code class="script-code">loadstring(game:HttpGet("https://pastefy.app/bqh4Z2NK/raw"))()</code>
-                        <button class="copy-btn" onclick="copiarTexto('loadstring(game:HttpGet(&quot;https://pastefy.app/bqh4Z2NK/raw&quot;))()', this)">📋 Copiar</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="script-accordion">
-                <div class="script-accordion-header" onclick="toggleAccordion(this)">
-                    <span>Brookhaven</span>
-                    <span class="arrow">▼</span>
-                </div>
-                <div class="script-accordion-content">
-                    <div class="script-line">
-                        <code class="script-code">loadstring(game:HttpGet("https://pastefy.app/EvrWnPki/raw"))()</code>
-                        <button class="copy-btn" onclick="copiarTexto('loadstring(game:HttpGet(&quot;https://pastefy.app/EvrWnPki/raw&quot;))()', this)">📋 Copiar</button>
-                    </div>
-                    <div class="script-line">
-                        <code class="script-code">loadstring(game:HttpGet("https://pastefy.app/AVRSAiAv/raw"))()</code>
-                        <button class="copy-btn" onclick="copiarTexto('loadstring(game:HttpGet(&quot;https://pastefy.app/AVRSAiAv/raw&quot;))()', this)">📋 Copiar</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="script-accordion">
-                <div class="script-accordion-header" onclick="toggleAccordion(this)">
-                    <span>Counter Blox</span>
-                    <span class="arrow">▼</span>
-                </div>
-                <div class="script-accordion-content">
-                    <div class="script-line">
-                        <code class="script-code">loadstring(game:HttpGet("https://pastefy.app/R1RqI0uK/raw"))()</code>
-                        <button class="copy-btn" onclick="copiarTexto('loadstring(game:HttpGet(&quot;https://pastefy.app/R1RqI0uK/raw&quot;))()', this)">📋 Copiar</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="script-accordion">
-                <div class="script-accordion-header" onclick="toggleAccordion(this)">
-                    <span>Murder Mystery</span>
-                    <span class="arrow">▼</span>
-                </div>
-                <div class="script-accordion-content">
-                    <div class="script-line">
-                        <code class="script-code">loadstring(game:HttpGet("https://pastefy.app/4RPRuxqi/raw"))()</code>
-                        <button class="copy-btn" onclick="copiarTexto('loadstring(game:HttpGet(&quot;https://pastefy.app/4RPRuxqi/raw&quot;))()', this)">📋 Copiar</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- EXECUTORES PC -->
-        <div class="card">
-            <div class="card-header"><span class="badge">EXECUTORES PC</span></div>
-            <div style="margin-bottom: 1.8rem;">
-                <div style="display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.8rem;">
-                    <span style="font-size: 1.5rem; font-weight: 800; color: #d9b3ff;">Velocity</span>
-                    <span class="badge free">Key: Free</span>
-                    <span class="badge unc">99% UNC</span>
-                </div>
-                <div class="item">
-                    <span class="item-label">Download</span>
-                    <a href="https://fgd8.short.gy/VELOCITY" target="_blank" class="link-text-btn">https://fgd8.short.gy/VELOCITY</a>
-                </div>
-                <div class="item">
-                    <span class="item-label">Tutorial</span>
-                    <a href="https://youtu.be/nHIoVNCXTfc?si=5OpvenImub3m2Ojk" target="_blank" class="link-text-btn">https://youtu.be/nHIoVNCXTfc...</a>
-                </div>
-                <div class="item">
-                    <span class="item-label">Servidor</span>
-                    <a href="https://discord.gg/velocityide" target="_blank" class="link-text-btn">https://discord.gg/velocityide</a>
-                </div>
-            </div>
-
-            <div style="margin-bottom: 1.8rem;">
-                <div style="display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.8rem;">
-                    <span style="font-size: 1.5rem; font-weight: 800; color: #d9b3ff;">Real</span>
-                    <span class="badge free">Key: Free</span>
-                    <span class="badge unc">99% UNC</span>
-                </div>
-                <div class="item">
-                    <span class="item-label">Download</span>
-                    <a href="https://projectreal.gg/download/" target="_blank" class="link-text-btn">https://projectreal.gg/download/</a>
-                </div>
-                <div class="item">
-                    <span class="item-label">Tutorial</span>
-                    <a href="https://youtu.be/Ip0TMtx0Yoc?si=SGYYVrRB41R__zsz" target="_blank" class="link-text-btn">https://youtu.be/Ip0TMtx0Yoc...</a>
-                </div>
-                <div class="item">
-                    <span class="item-label">Servidor</span>
-                    <a href="https://discord.gg/projectreal" target="_blank" class="link-text-btn">https://discord.gg/projectreal</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- EXECUTORES MOBILE -->
-        <div class="card">
-            <div class="card-header"><span class="badge">EXECUTORES MOBILE</span></div>
-            <div>
-                <div style="display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.8rem;">
-                    <span style="font-size: 1.5rem; font-weight: 800; color: #d9b3ff;">Delta Executor</span>
-                    <span class="badge free">Key: Sem Key</span>
-                </div>
-                <div class="item" style="border-bottom: none;">
-                    <span class="item-label">Download</span>
-                    <a href="https://lua.paramore.su/deltac/Delta-2.748.1526-02.apk?kawaiimogsdelta" target="_blank" class="link-text-btn">https://lua.paramore.su/deltac/Delta-2.748.1526-02.apk</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- EMULADORES -->
-        <div class="card">
-            <div class="card-header"><span class="badge">MELHORES EMULADORES</span></div>
-            <div style="margin-bottom: 1.5rem;">
-                <div style="display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.8rem;">
-                    <span style="font-size: 1.5rem; font-weight: 800; color: #d9b3ff;">MEMUPlayer</span>
-                </div>
-                <div class="item" style="border-bottom: none;">
-                    <span class="item-label">Download</span>
-                    <a href="https://www.memuplay.com/" target="_blank" class="link-text-btn">https://www.memuplay.com/</a>
-                </div>
-            </div>
-            <div style="margin-bottom: 1.5rem;">
-                <div style="display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.8rem;">
-                    <span style="font-size: 1.5rem; font-weight: 800; color: #d9b3ff;">LDPlayer</span>
-                </div>
-                <div class="item">
-                    <span class="item-label">Download</span>
-                    <a href="https://pt.ldplayer.net/versions" target="_blank" class="link-text-btn">https://pt.ldplayer.net/versions</a>
-                </div>
-                <div class="item" style="border-bottom: none;">
-                    <span class="item-label">Tutorial</span>
-                    <a href="https://www.youtube.com/watch?v=mZIbvxcm7lg&t=1s" target="_blank" class="link-text-btn">https://www.youtube.com/watch?v=...</a>
-                </div>
-            </div>
-            <div>
-                <div style="display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.8rem;">
-                    <span style="font-size: 1.5rem; font-weight: 800; color: #d9b3ff;">MUMUPlayer</span>
-                </div>
-                <div class="item">
-                    <span class="item-label">Download</span>
-                    <a href="https://fgd8.short.gy/DownloadMuMuPlayer" target="_blank" class="link-text-btn">https://fgd8.short.gy/DownloadMuMuPlayer</a>
-                </div>
-                <div class="item" style="border-bottom: none;">
-                    <span class="item-label">Tutorial</span>
-                    <a href="https://youtu.be/T00PEg7MdL4?si=lYOvvQW9DnvUtDQD" target="_blank" class="link-text-btn">https://youtu.be/T00PEg7MdL4...</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- COMPLEMENTOS PC -->
-        <div class="card">
-            <div class="card-header"><span class="badge">COMPLEMENTOS PC</span></div>
-            <div class="item"><span class="item-label">FishTrap</span><a href="https://www.fishstrap.app/" target="_blank" class="link-text-btn">https://www.fishstrap.app/</a></div>
-            <div class="item"><span class="item-label">BloxTrap</span><a href="https://github.com/bloxstraplabs/bloxstrap" target="_blank" class="link-text-btn">https://github.com/bloxstraplabs/bloxstrap</a></div>
-            <div class="item"><span class="item-label">Fast Flag</span><a href="https://discord.com/channels/1204949268524437574/1354698757349969930" target="_blank" class="link-text-btn">https://discord.com/channels/...</a></div>
-            <div class="item"><span class="item-label">Tutorial BloxTrap</span><a href="https://www.youtube.com/watch?v=y_nYungU1I8&t=556s" target="_blank" class="link-text-btn">https://www.youtube.com/watch?v=...</a></div>
-            <div class="item"><span class="item-label">Multi-Bloxy</span><a href="https://github.com/Zgoly/MultiBloxy/releases/tag/v1.1.0.0" target="_blank" class="link-text-btn">https://github.com/Zgoly/MultiBloxy/releases/...</a></div>
-            <div class="item"><span class="item-label">Roblox Account Manager</span><a href="https://github.com/ic3w0lf22/Roblox-Account-Manager/releases" target="_blank" class="link-text-btn">https://github.com/ic3w0lf22/...</a></div>
-            <div class="item"><span class="item-label">Tutorial Multiblox</span><a href="https://youtu.be/rBLjNmIq4rQ?si=15MFjSU6Wg5GyLK_" target="_blank" class="link-text-btn">https://youtu.be/rBLjNmIq4rQ...</a></div>
-        </div>
-
-        <!-- CLOUD -->
-        <div class="card">
-            <div class="card-header"><span class="badge">CLOUD</span></div>
-            <div class="item"><span class="item-label">Vmos Cloud</span><a href="https://cloud.turbolite.xyz/vmos" target="_blank" class="link-text-btn">https://cloud.turbolite.xyz/vmos</a></div>
-            <div class="item"><span class="item-label">Redfinger Mod</span><a href="https://turbolite.xyz/file/redfinger-mod-v1.apk" target="_blank" class="link-text-btn">https://turbolite.xyz/file/redfinger-mod-v1.apk</a></div>
-            <div class="item"><span class="item-label">VsPhone Mod</span><a href="https://turbolite.xyz/file/vsphone-mod-v5.apk" target="_blank" class="link-text-btn">https://turbolite.xyz/file/vsphone-mod-v5.apk</a></div>
-        </div>
-    </div>
-
-    <div class="footer">Mystic Community — Links diretos. Clique para acessar.</div>
-
-    <script>
-        // COLOQUE O SEU LINK /EXEC AQUI
-        const API_URL = "https://script.google.com/macros/s/AKfycbxZTwxaEM60UaAuXZ_VrUNQllp9yF2kx3aVPQFkr2g4MTdkqzT_N7VEKNkvRZ-qrxE7/exec";
-
-        async function validarAcesso() {
-            const key = document.getElementById('keyAcesso').value.trim();
-            const msgErro = document.getElementById('msgErro');
-
-            if (!key) { msgErro.textContent = "Cole a Key primeiro!"; return; }
-            msgErro.textContent = "Verificando...";
-
-            try {
-                const response = await fetch(API_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ action: "verificar_acesso", key: key })
-                });
-                const data = await response.json();
-
-                if (data.ok) {
-                    document.getElementById('telaBloqueio').style.display = 'none';
-                    localStorage.setItem('acessoLiberado', 'true');
-                } else {
-                    msgErro.textContent = data.error || "Key inválida.";
-                }
-            } catch (err) {
-                msgErro.textContent = "Erro de conexão.";
-            }
-        }
-
-        window.onload = function() {
-            if (localStorage.getItem('acessoLiberado') === 'true') {
+            if (data.ok) {
                 document.getElementById('telaBloqueio').style.display = 'none';
-            }
-        };
-
-        function copiarTexto(texto, botao) {
-            const textarea = document.createElement('textarea');
-            textarea.value = texto;
-            document.body.appendChild(textarea);
-            textarea.select();
-            document.execCommand('copy');
-            document.body.removeChild(textarea);
-
-            const originalText = botao.innerHTML;
-            botao.classList.add('copied');
-            botao.innerHTML = '✅ Copiado!';
-            setTimeout(() => {
-                botao.classList.remove('copied');
-                botao.innerHTML = originalText;
-            }, 1500);
-        }
-
-        function toggleAccordion(element) {
-            const accordion = element.parentElement;
-            if (accordion.classList.contains('active')) {
-                accordion.classList.remove('active');
+                localStorage.setItem('acessoLiberado', 'true');
             } else {
-                document.querySelectorAll('.script-accordion').forEach(acc => acc.classList.remove('active'));
-                accordion.classList.add('active');
+                msgErro.textContent = data.error || "Key inválida.";
             }
+        } catch (err) {
+            msgErro.textContent = "Erro de conexão.";
         }
-    </script>
-</body>
-</html>
+    }
+
+    window.onload = function() {
+        if (localStorage.getItem('acessoLiberado') === 'true') {
+            document.getElementById('telaBloqueio').style.display = 'none';
+        }
+    };
+</script>
